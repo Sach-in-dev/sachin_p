@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sachin Yadav | Full-Stack Developer</title>
+<meta name="description" content="Sachin Yadav, a full-stack developer from Mumbai. Case studies: Super Commerce, an AI-powered e-commerce analytics platform, and PARI, an AI digital safety chatbot.">
+<meta name="author" content="Sachin Yadav">
+<meta name="theme-color" content="#f7f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1f1e1d" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sachin Yadav | Full-Stack Developer">
+<meta property="og:description" content="Full-stack developer from Mumbai building analytics platforms and AI chatbots.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23c4633f'/%3E%3Ctext x='50' y='68' font-size='58' font-family='Georgia,serif' text-anchor='middle' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f5f1;--card:#fff;--line:#e8e4dc;--text:#1f1e1d;--muted:#6b6760;--accent:#c4633f;--accent-h:#a94f2e;--pill:#efebe3;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f1e1d;--card:#2a2927;--line:#3a3835;--text:#f2efe9;--muted:#a8a39a;--accent:#e08a67;--accent-h:#f0a283;--pill:#33312e}}
+:root[data-theme="dark"]{--bg:#1f1e1d;--card:#2a2927;--line:#3a3835;--text:#f2efe9;--muted:#a8a39a;--accent:#e08a67;--accent-h:#f0a283;--pill:#33312e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.7 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.15;margin:0}
+a{color:inherit}
+.wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-family:Newsreader,Georgia,serif;font-size:21px;text-decoration:none;font-weight:500}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:15px}
+nav ul a{text-decoration:none;color:var(--muted)}nav ul a:hover{color:var(--text)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.hero{padding:96px 0 72px}
+.hero h1{font-size:clamp(40px,7vw,72px);max-width:16ch}
+.hero p{max-width:60ch;color:var(--muted);font-size:19px;margin:24px 0 32px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 22px;border-radius:12px;font-weight:500;font-size:15px;text-decoration:none;border:1px solid var(--line);background:var(--card);transition:background .2s}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}.btn.pri:hover{background:var(--accent-h)}
+.btn:not(.pri):hover{background:var(--pill)}
+section{padding:72px 0;border-top:1px solid var(--line)}
+.sec-h{font-size:clamp(30px,4vw,40px);margin-bottom:32px}
+.chap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px}
+.chap .side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 96px);align-self:start}
+.chap .side small{display:block;color:var(--accent);font-weight:500;font-size:14px;margin-bottom:10px}
+.chap h2{font-size:clamp(32px,4.4vw,46px);margin-bottom:16px}
+.chap .side p{color:var(--muted);margin:0 0 20px}
+.beat{margin:0 0 40px}
+.beat h3{font-size:24px;margin-bottom:10px}
+.beat p{margin:0 0 12px;max-width:60ch}
+.feat{display:grid;gap:0;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}
+.feat div{padding:14px 20px;border-top:1px solid var(--line);font-size:15.5px;line-height:1.6;color:var(--muted)}
+.feat div:first-child{border-top:0}
+.feat b{display:block;color:var(--text);font-weight:600;font-size:15.5px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{background:var(--pill);border-radius:999px;padding:3px 12px;font-size:13.5px;color:var(--muted)}
+.funnel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;display:grid;gap:10px}
+.funnel .row{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;font-size:14.5px;color:var(--muted)}
+.funnel .bar{height:26px;border-radius:8px;background:var(--accent);width:0;transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.funnel.go .bar{width:var(--w)}
+.funnel .note{font-size:13.5px;color:var(--muted);margin-top:4px}
+.chat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:10px;font-size:15px}
+.chat div{padding:10px 14px;border-radius:14px;max-width:86%;line-height:1.5}
+.chat .u{background:var(--pill);justify-self:end}
+.chat .a{border:1px solid var(--line)}
+.chat .t{border:0;padding:0 4px;font-size:13px;color:var(--muted)}
+.also{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.card h3{font-size:22px;margin-bottom:8px}
+.card p{margin:0 0 16px;color:var(--muted);font-size:15.5px;line-height:1.65}
+.card p.meta{margin:-2px 0 12px;font-size:14px;color:var(--accent);font-weight:500}
+.card ul{margin:0 0 16px;padding-left:18px;color:var(--muted);font-size:15.5px;line-height:1.65}
+.card li{margin-bottom:6px}
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:48px}
+.about p{margin:0 0 16px;max-width:62ch}
+.edu{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-bottom:14px}
+.edu h3{font-size:20px;margin-bottom:4px}.edu p{margin:0;color:var(--muted);font-size:15px;line-height:1.6}
+.skills{display:grid;gap:20px}
+.skills>div{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:baseline}
+.skills h3{font-family:Inter,sans-serif;font-size:15px;font-weight:600;letter-spacing:0}
+.certs{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.certs li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 20px}
+.contact p{max-width:52ch;color:var(--muted);margin:0 0 24px}
+footer{padding:32px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+@media(max-width:860px){.chap{grid-template-columns:1fr;gap:28px}.chap .side{position:static}.about{grid-template-columns:1fr;gap:32px}}
+@media(max-width:760px){nav ul{gap:16px;font-size:14px}.skills>div{grid-template-columns:1fr;gap:4px}.hero{padding:64px 0 48px}.funnel .row{grid-template-columns:96px 1fr}}
+@media(max-width:480px){nav ul li:nth-child(n+4){display:none}}
+@media(prefers-reduced-motion:reduce){.funnel .bar{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="brand" href="#top">Sachin Yadav</a>
+<ul><li><a href="#super-commerce">Super Commerce</a></li><li><a href="#pari">PARI</a></li><li><a href="#more">All projects</a></li><li><a href="#contact">Contact</a></li></ul>
+</nav></div></header>
+<main id="top">
+<div class="wrap hero">
+<h1>I turn messy business problems into working software.</h1>
+<p>I’m Sachin, a full-stack developer from Mumbai. Below are two projects I’d like to walk you through: an analytics platform that shows an e-commerce business where its customers drop off, and an AI chatbot that answers digital safety questions.</p>
+<div class="btns"><a class="btn pri" href="#super-commerce">Start with Super Commerce</a><a class="btn" href="#contact">Get in touch</a></div>
+</div>
+
+<section id="super-commerce"><div class="wrap chap">
+<div class="side">
+<small>Project one</small>
+<h2>Super Commerce</h2>
+<p>An AI-powered analytics platform built for Beauty Barn to monitor performance, understand customers and decide with data.</p>
+<div class="tags"><span>Python</span><span>FastAPI</span><span>React</span><span>SQL</span><span>PostgreSQL</span><span>REST APIs</span><span>AI integration</span></div>
+</div>
+<div>
+<div class="beat"><h3>The problem</h3>
+<p>An online store produces a lot of numbers, but they sit in different places. The team needed one view of revenue, orders, customers and products, and a way to see why shoppers leave before they buy.</p></div>
+<div class="beat"><h3>Following the shopper</h3>
+<p>The abandoned cart analytics track each visit from first view to purchase. The conversion funnel shows where people drop off, so the team can look into the reasons behind lost sales.</p>
+<div class="funnel" id="funnel" role="img" aria-label="Illustrative funnel from visitors to purchases, narrowing at each stage">
+<div class="row"><span>Visitors</span><div class="bar" style="--w:100%"></div></div>
+<div class="row"><span>Product views</span><div class="bar" style="--w:74%"></div></div>
+<div class="row"><span>Add to cart</span><div class="bar" style="--w:42%"></div></div>
+<div class="row"><span>Checkout</span><div class="bar" style="--w:26%"></div></div>
+<div class="row"><span>Purchase</span><div class="bar" style="--w:15%"></div></div>
+<div class="note">Illustration of the funnel idea, not real store data.</div>
+</div></div>
+<div class="beat"><h3>What the platform does</h3>
+<div class="feat">
+<div><b>Executive analytics dashboard</b>One place for KPIs, revenue, orders, customers, products and sales performance.</div>
+<div><b>AI-powered business insights</b>AI-assisted analysis that surfaces trends, patterns, anomalies and actions.</div>
+<div><b>AI business assistant</b>A chatbot for asking questions about the analytics and getting relevant answers.</div>
+<div><b>Customer intelligence</b>RFM analysis, customer segmentation and purchasing behaviour.</div>
+<div><b>Advanced comparisons</b>YoY, QoQ, MoM, WoW, rolling periods and custom date ranges.</div>
+<div><b>CAC and expenses</b>Customer acquisition cost and marketing spend monitoring.</div>
+<div><b>Interactive visualizations</b>Dynamic charts, KPI cards, analytical matrices and Excel exports.</div>
+<div><b>Role-based access control</b>Each user sees only the dashboards and data their role allows.</div>
+</div></div>
+<div class="beat"><h3>My part</h3>
+<p>Full-stack development: backend APIs, frontend integration, database integration, analytics processing, business logic, AI integration and the dashboards themselves.</p></div>
+</div>
+</div></section>
+
+<section id="pari"><div class="wrap chap">
+<div class="side">
+<small>Project two</small>
+<h2>PARI</h2>
+<p>An AI chatbot that helps people understand digital safety through natural conversation.</p>
+<div class="tags"><span>Python</span><span>FastAPI</span><span>LangChain</span><span>LangGraph</span><span>Azure AI / LLM</span><span>REST APIs</span><span>Docker</span></div>
+</div>
+<div>
+<div class="beat"><h3>The idea</h3>
+<p>Digital safety advice is often scattered and hard to follow. PARI lets people ask in plain language and answers from available knowledge sources, using the conversation so far to stay relevant.</p>
+<div class="chat" aria-label="Example conversation">
+<div class="u">How do I know if a link is safe to open?</div>
+<div class="a">Check the sender and the full address first. I can walk you through the warning signs if you’d like.</div>
+<div class="t">Example conversation for illustration</div>
+</div></div>
+<div class="beat"><h3>What it can do</h3>
+<div class="feat">
+<div><b>AI-powered conversations</b>Natural language chat with an intelligent assistant.</div>
+<div><b>Digital safety assistance</b>Explains digital safety and security topics.</div>
+<div><b>Knowledge-based answers</b>Contextual answers from available knowledge sources.</div>
+<div><b>Context-aware responses</b>Uses the conversation so far to improve relevance.</div>
+<div><b>Genius Card integration</b>Structured question-and-answer functionality.</div>
+<div><b>EntityID integration</b>Digital identity-related functionality.</div>
+<div><b>Voice-to-text</b>Voice input for talking to the chatbot, where implemented.</div>
+<div><b>AI workflow integration</b>Backend AI processing and conversational workflows.</div>
+</div></div>
+<div class="beat"><h3>My part</h3>
+<p>Backend development, AI and LLM integration, chatbot workflows, API development, frontend-backend integration, deployment troubleshooting, debugging, testing and production-readiness improvements.</p></div>
+</div>
+</div></section>
+
+<section id="more"><div class="wrap">
+<h2 class="sec-h">All projects</h2>
+<p style="max-width:60ch;color:var(--muted);margin:0 0 28px">Super Commerce and PARI are above. Here is everything else I have built or worked on.</p>
+<div class="also">
+<article class="card"><h3>SprintCart: AI and multi-service platform</h3><p class="meta">React.js, FastAPI, OpenAI</p><ul><li>A multi-service digital platform with AI assistance, business tools, multilingual content processing and cloud storage.</li><li>Built dynamic web modules and backend APIs for business workflow automation, with secure authentication and database management.</li><li>Developed and integrated Pari AI, an OpenAI-based assistant that answers platform questions and helps with changes to products and services.</li></ul><div class="tags"><span>React.js</span><span>FastAPI</span><span>OpenAI</span><span>PHP</span><span>CodeIgniter 4</span><span>MySQL</span></div></article>
+<article class="card"><h3>Genius Card</h3><p class="meta">Part of SprintCart</p><ul><li>A digital business-card platform where users create and modify professional business cards.</li></ul><div class="tags"><span>Web app</span></div></article>
+<article class="card"><h3>Digi Bhasha</h3><p class="meta">Part of SprintCart</p><ul><li>A multilingual content platform that translates videos and posters into different languages.</li><li>Built backend services, database architecture and API integrations, and improved API response handling.</li></ul><div class="tags"><span>APIs</span><span>Backend</span></div></article>
+<article class="card"><h3>Digi Safe</h3><p class="meta">Part of SprintCart</p><ul><li>A cloud-based file storage and management platform, similar to Google Drive.</li><li>Built REST APIs, authentication modules and backend logic.</li></ul><div class="tags"><span>PHP</span><span>Python</span><span>REST APIs</span></div></article>
+<article class="card"><h3>HDFC Life: IRDAI data retrieval automation</h3><p class="meta">AI automation</p><ul><li>Automated an IRDAI-based PAN verification and data retrieval workflow that previously needed three employees to retrieve information manually.</li><li>Identified CAPTCHA verification as the key blocker to full automation and developed an AI-based CAPTCHA-solving solution.</li><li>Integrated it into the business process as a production-ready solution now used by HDFC Life.</li></ul><div class="tags"><span>AI</span><span>Automation</span></div></article>
+<article class="card"><h3>26 Retails: affiliate and influencer commerce platform</h3><p class="meta">Current project</p><ul><li>An e-commerce platform connecting beauticians, affiliates, influencers, vendors and customers.</li><li>Built workflows for affiliates and influencers to register, browse, select products and generate unique product links.</li><li>Implemented an affiliate commission model where users earn through product links and referrals.</li></ul><div class="tags"><span>E-commerce</span><span>Affiliate</span></div></article>
+<article class="card"><h3>NyaayVaad: AI legal assistant</h3><p class="meta">React.js, FastAPI</p><ul><li>An AI-powered legal assistance platform that helps users with common legal requirements.</li><li>React.js frontend for an interactive conversational experience; FastAPI backend for API handling and AI orchestration.</li><li>Generates structured legal documents from contextual conversations.</li></ul><div class="tags"><span>React.js</span><span>FastAPI</span><span>AI</span></div></article>
+<article class="card"><h3>Real-time chat application</h3><p class="meta">React.js, Supabase</p><ul><li>Authentication, message storage and real-time messaging with Supabase services.</li><li>A responsive frontend for sign-in, conversations and live message updates.</li></ul><div class="tags"><span>React.js</span><span>Supabase</span></div></article>
+<article class="card"><h3>Just Fine Love: jewelry e-commerce store</h3><p class="meta">Shopify</p><ul><li>Designed and customized a Shopify-based jewelry store.</li><li>Implemented the product catalog, shopping cart, checkout and a customized storefront.</li></ul><div class="tags"><span>Shopify</span></div></article>
+<article class="card"><h3>Travel to Revel: travel blog and portal</h3><p class="meta">WordPress</p><ul><li>Built and maintained a WordPress-based travel website and content portal.</li><li>Implemented custom themes, SEO optimization, responsive layouts and content management.</li></ul><div class="tags"><span>WordPress</span><span>SEO</span></div></article>
+<article class="card"><h3>CodeIgniter API development</h3><p class="meta">PHP, CodeIgniter 4</p><ul><li>Designed scalable REST APIs with CodeIgniter 4, with MySQL for data storage.</li><li>Integrated external APIs and automated workflows, tested with Postman and Apidog.</li></ul><div class="tags"><span>CodeIgniter 4</span><span>MySQL</span><span>Postman</span></div></article>
+<article class="card"><h3>Shopify and WordPress development</h3><p class="meta">Client work</p><ul><li>Customized Shopify themes and built dynamic store features.</li><li>Built WordPress sites with custom plugins and APIs, and integrated payment gateways and third-party APIs.</li></ul><div class="tags"><span>Shopify</span><span>WordPress</span><span>Payments</span></div></article>
+</div>
+</div></section>
+
+<section id="about"><div class="wrap about">
+<div>
+<h2 class="sec-h">About</h2>
+<p>I work across PHP and Python backends, and frameworks like CodeIgniter, Django, FastAPI and Laravel, with React on the front end.</p>
+<p>I like building real-world solutions and learning new technologies as I go.</p>
+<div class="skills" style="margin-top:28px">
+<div><h3>Languages</h3><div class="tags"><span>Python</span><span>PHP</span><span>JavaScript</span></div></div>
+<div><h3>Frameworks</h3><div class="tags"><span>FastAPI</span><span>CodeIgniter 4</span><span>Django</span><span>Laravel</span><span>React</span></div></div>
+<div><h3>AI</h3><div class="tags"><span>LangChain</span><span>LangGraph</span><span>Azure AI</span></div></div>
+<div><h3>Data and tools</h3><div class="tags"><span>PostgreSQL</span><span>MySQL</span><span>SQLite</span><span>Docker</span><span>Git</span><span>Postman</span></div></div>
+</div>
+</div>
+<div>
+<h2 class="sec-h">Education</h2>
+<div class="edu"><h3>MCA (pursuing)</h3><p>Aditya Institute of Management Studies and Research (AIMSR), Mumbai University</p></div>
+<div class="edu"><h3>BCA, 2022–2025</h3><p>Tilak Maharashtra Vidyapeeth, Pune<br>CGPA 8.7</p></div>
+<ul class="certs" style="margin-top:22px"><li>Diploma in Advanced Programming (PHP &amp; CodeIgniter 4)</li><li>Certification in Web Design</li></ul>
+</div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+<h2 class="sec-h">Contact</h2>
+<p>I’m open to full-stack and backend opportunities. Email me, or find me on LinkedIn and GitHub.</p>
+<div class="btns"><a class="btn pri" href="mailto:sachiny2218@gmail.com">sachiny2218@gmail.com</a><a class="btn" href="#">LinkedIn</a><a class="btn" href="#">GitHub</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">© 2026 Sachin Yadav · Mumbai</div></footer>
+<script>
+(function(){var f=document.getElementById('funnel');if(!f)return;
+if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){f.classList.add('go');return}
+new IntersectionObserver(function(e,o){e.forEach(function(x){if(x.isIntersecting){f.classList.add('go');o.disconnect()}})},{threshold:.4}).observe(f)})();
+</script>
+</body>
+</html>
