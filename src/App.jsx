@@ -18,6 +18,7 @@ import Navbar from './components/Navbar';
 import ChapterRail from './components/ChapterRail';
 import ProjectModal from './components/ProjectModal';
 import Portrait3DCard from './components/Portrait3DCard';
+import ContactForm from './components/ContactForm';
 import {
   CHAPTERS,
   PROFILE,
@@ -468,38 +469,45 @@ export default function App() {
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6 }}
           >
-            <div className="chapter-eyebrow">Get In Touch</div>
-            <h2 className="chapter-heading" style={{ maxWidth: '720px' }}>
-              Let&apos;s build something{' '}
-              <span className="font-serif-italic" style={{ color: 'var(--accent-copper)' }}>
-                impactful
-              </span>{' '}
-              together.
-            </h2>
-            <p className="chapter-lead" style={{ marginBottom: '2rem' }}>
-              Open to full-stack engineering roles, AI automation projects, and product collaborations.
-            </p>
+            <div className="contact-grid">
+              <div>
+                <div className="chapter-eyebrow">Get In Touch</div>
+                <h2 className="chapter-heading">
+                  Let&apos;s build something{' '}
+                  <span className="font-serif-italic" style={{ color: 'var(--accent-copper)' }}>
+                    impactful
+                  </span>{' '}
+                  together.
+                </h2>
+                <p className="chapter-lead" style={{ marginBottom: '1.75rem' }}>
+                  Open to full-stack engineering roles, AI automation projects, and product collaborations. Send a
+                  message directly through the form and it will arrive straight in my inbox.
+                </p>
 
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center', marginBottom: '2.25rem' }}>
-              <a href={`mailto:${PROFILE.email}`} className="btn-primary">
-                <Mail size={16} />
-                <span>{PROFILE.email}</span>
-              </a>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'center', marginBottom: '1.75rem' }}>
+                  <a href={`mailto:${PROFILE.email}`} className="btn-ghost">
+                    <Mail size={15} />
+                    <span>{PROFILE.email}</span>
+                  </a>
 
-              <button type="button" onClick={handleCopyEmail} className="btn-ghost">
-                {copiedEmail ? <Check size={15} /> : <Copy size={15} />}
-                <span>{copiedEmail ? 'Copied Email!' : 'Copy Email'}</span>
-              </button>
+                  <button type="button" onClick={handleCopyEmail} className="btn-ghost">
+                    {copiedEmail ? <Check size={15} /> : <Copy size={15} />}
+                    <span>{copiedEmail ? 'Copied!' : 'Copy Email'}</span>
+                  </button>
 
-              <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" className="btn-ghost">
-                <Code2 size={15} />
-                <span>GitHub / Sach-in-dev</span>
-              </a>
+                  <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" className="btn-ghost">
+                    <Code2 size={15} />
+                    <span>GitHub</span>
+                  </a>
 
-              <a href={PROFILE.resumeUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost">
-                <FileText size={15} />
-                <span>Download Resume PDF</span>
-              </a>
+                  <a href={PROFILE.resumeUrl} target="_blank" rel="noopener noreferrer" className="btn-ghost">
+                    <FileText size={15} />
+                    <span>Resume PDF</span>
+                  </a>
+                </div>
+              </div>
+
+              <ContactForm />
             </div>
 
             <div className="font-mono-tech contact-footer">

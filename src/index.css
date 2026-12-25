@@ -639,6 +639,88 @@ body {
   padding: 3rem 2.5rem;
 }
 
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.contact-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.form-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  padding: 0.78rem 0.95rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--ink-alabaster);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  border-color: var(--accent-copper);
+  box-shadow: 0 0 0 3px rgba(196, 93, 40, 0.12);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.form-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+.form-status.success {
+  color: var(--accent-emerald);
+}
+
+.form-status.error {
+  color: #b91c1c;
+}
+
+.spin-icon {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .contact-footer {
   display: flex;
   flex-wrap: wrap;
@@ -722,7 +804,8 @@ body {
   .timeline-grid,
   .skills-grid,
   .projects-grid,
-  .discipline-grid {
+  .discipline-grid,
+  .contact-grid {
     grid-template-columns: 1fr;
   }
   .nav-links,
@@ -762,6 +845,9 @@ body {
   }
   .contact-card {
     padding: 1.65rem 1.25rem;
+  }
+  .form-row {
+    grid-template-columns: 1fr;
   }
   .contact-copyright {
     margin-left: 0;
