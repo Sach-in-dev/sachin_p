@@ -21,7 +21,7 @@ export default function Navbar({ activeChapter, onJump }) {
             handleNavClick('hero');
           }}
         >
-          <img src="/sachin-photo.jpg" alt={PROFILE.name} className="brand-avatar" />
+          <span className="brand-badge">{PROFILE.shortName}</span>
           <div>
             <div className="font-display" style={{ fontSize: '0.95rem', fontWeight: 700, lineHeight: 1.1 }}>
               {PROFILE.name}

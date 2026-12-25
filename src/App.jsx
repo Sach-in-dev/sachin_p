@@ -17,6 +17,7 @@ import StoryCanvas from './components/StoryCanvas';
 import Navbar from './components/Navbar';
 import ChapterRail from './components/ChapterRail';
 import ProjectModal from './components/ProjectModal';
+import Portrait3DCard from './components/Portrait3DCard';
 import {
   CHAPTERS,
   PROFILE,
@@ -128,44 +129,35 @@ export default function App() {
             </div>
           </motion.div>
 
-          {/* Editorial Portrait */}
-          <motion.div
-            className="hero-portrait-wrap"
-            initial={{ opacity: 0, scale: 0.96, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <div className="portrait-card">
-              <img
-                src="/sachin-photo.jpg"
-                alt="Sachin Yadav — Full-Stack & AI Developer"
-                className="portrait-img"
-              />
-            </div>
-          </motion.div>
+          {/* Clean space for the 3D Distributed Tech Cluster */}
+          <div className="hero-stage-spacer" />
         </section>
 
         {/* JOURNEY & EXPERIENCE */}
         <section id="journey" className="chapter-section">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="chapter-eyebrow">Experience &amp; Education</div>
-            <h2 className="chapter-heading">
-              My{' '}
-              <span className="font-serif-italic" style={{ color: 'var(--accent-gold)' }}>
-                engineering
-              </span>{' '}
-              journey.
-            </h2>
-            <p className="chapter-lead">
-              Combining computer applications academics with production software delivery since 2023 at Binary Stitch —
-              building AI automation, full-stack platforms, and security-audited enterprise workflows.
-            </p>
-          </motion.div>
+          <div className="journey-header-grid">
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.6 }}
+            >
+              <div className="chapter-eyebrow">Experience &amp; Education</div>
+              <h2 className="chapter-heading">
+                My{' '}
+                <span className="font-serif-italic" style={{ color: 'var(--accent-gold)' }}>
+                  engineering
+                </span>{' '}
+                journey.
+              </h2>
+              <p className="chapter-lead">
+                Combining computer applications academics with production software delivery since 2023 at Binary Stitch —
+                building AI automation, full-stack platforms, and security-audited enterprise workflows.
+              </p>
+            </motion.div>
+
+            <Portrait3DCard />
+          </div>
 
           <div className="timeline-grid">
             {TIMELINE.map((item, idx) => (
