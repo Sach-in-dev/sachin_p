@@ -84,7 +84,7 @@ function StoryBeat({ icon, label, text, highlight = false }) {
         padding: '1rem 1.15rem',
         borderRadius: '14px',
         border: `1px solid ${highlight ? 'var(--border-copper)' : 'var(--border-subtle)'}`,
-        background: highlight ? 'rgba(224, 141, 88, 0.08)' : 'rgba(255, 255, 255, 0.02)',
+        background: highlight ? 'rgba(196, 93, 40, 0.08)' : 'rgba(21, 19, 17, 0.025)',
       }}
     >
       <div
