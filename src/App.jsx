@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, useScroll, useSpring } from 'framer-motion';
+import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion';
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -29,6 +29,30 @@ import {
 
 const PROJECT_FILTERS = ['All', 'AI & Automation', 'Full Stack & AI', 'Full Stack & Commerce', 'Full Stack & Analytics'];
 
+const MOVING_ROLES = [
+  '01 // Full-Stack Web Architect',
+  '02 // AI Automation & LLM Engineer',
+  '03 // FastAPI & CodeIgniter Builder',
+  '04 // Security & VAPT Specialist',
+];
+
+const MARQUEE_STACK = [
+  'React.js',
+  'Python',
+  'FastAPI',
+  'OpenAI APIs',
+  'Hugging Face',
+  'CodeIgniter 4',
+  'Django',
+  'Node.js',
+  'PostgreSQL',
+  'MongoDB',
+  'Shopify',
+  'VAPT Security',
+  'Docker',
+  'AWS',
+];
+
 export default function App() {
   const scrollProgressRef = useRef(0);
   const { scrollYProgress } = useScroll();
@@ -38,6 +62,14 @@ export default function App() {
   const [selectedFilter, setSelectedFilter] = useState('All');
   const [activeProject, setActiveProject] = useState(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [roleIndex, setRoleIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setRoleIndex((prev) => (prev + 1) % MOVING_ROLES.length);
+    }, 2600);
+    return () => clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     const unsubscribe = scrollYProgress.on('change', (latest) => {
@@ -106,6 +138,19 @@ export default function App() {
               .<br />
               I build AI &amp; web systems.
             </h1>
+            <div className="rotating-role-wrap" aria-live="polite">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={MOVING_ROLES[roleIndex]}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.35 }}
+                >
+                  {MOVING_ROLES[roleIndex]}
+                </motion.span>
+              </AnimatePresence>
+            </div>
             <p className="chapter-lead">{PROFILE.summary}</p>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.9rem', marginTop: '2rem' }}>
@@ -132,6 +177,17 @@ export default function App() {
           {/* Clean space for the 3D Distributed Tech Cluster */}
           <div className="hero-stage-spacer" />
         </section>
+
+        {/* MOVING KINETIC TECH MARQUEE */}
+        <div className="marquee-strip" aria-hidden="true">
+          <div className="marquee-track">
+            {[...MARQUEE_STACK, ...MARQUEE_STACK].map((item, idx) => (
+              <span key={`${item}-${idx}`} className="marquee-item">
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
 
         {/* JOURNEY & EXPERIENCE */}
         <section id="journey" className="chapter-section">
