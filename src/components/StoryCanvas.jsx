@@ -158,50 +158,50 @@ function SpaceGreyMacBookPro({ scrollProgress }) {
 
   return (
     <group ref={laptopRef} position={[2.0, -0.45, 0.6]} rotation={[0.24, -0.38, 0]}>
-      {/* Space Grey Anodized Aluminum Unibody Base */}
+      {/* Light Blue Anodized Aluminum Unibody Base */}
       <RoundedBox args={[2.65, 0.095, 1.82]} radius={0.035} smoothness={5} position={[0, 0, 0]}>
-        <meshPhysicalMaterial color="#8c929c" roughness={0.28} metalness={0.82} clearcoat={0.45} />
+        <meshPhysicalMaterial color="#a3c8e8" roughness={0.25} metalness={0.78} clearcoat={0.55} />
       </RoundedBox>
 
       {/* Recessed Keyboard Well */}
       <RoundedBox args={[2.16, 0.015, 0.84]} radius={0.015} position={[0, 0.048, -0.18]}>
-        <meshStandardMaterial color="#3b3f46" roughness={0.55} />
+        <meshStandardMaterial color="#3c4d5e" roughness={0.55} />
       </RoundedBox>
 
       {/* Scissor-Switch Keycaps */}
       {keyRows.map((k, idx) => (
         <mesh key={idx} position={[k.x, 0.06, k.z]}>
           <boxGeometry args={[0.125, 0.015, 0.115]} />
-          <meshStandardMaterial color="#1f2227" roughness={0.42} metalness={0.2} />
+          <meshStandardMaterial color="#1b222c" roughness={0.42} metalness={0.2} />
         </mesh>
       ))}
 
-      {/* Glass Force-Touch Trackpad (Space Grey Tint) */}
+      {/* Glass Force-Touch Trackpad (Light Blue Tint) */}
       <RoundedBox args={[0.92, 0.01, 0.56]} radius={0.018} position={[0, 0.05, 0.55]}>
-        <meshPhysicalMaterial color="#7a808a" roughness={0.18} metalness={0.65} clearcoat={0.85} />
+        <meshPhysicalMaterial color="#8eb8dc" roughness={0.18} metalness={0.62} clearcoat={0.85} />
       </RoundedBox>
 
       {/* Left & Right Speaker Grilles */}
       <mesh position={[-1.18, 0.05, -0.18]}>
         <boxGeometry args={[0.12, 0.008, 0.82]} />
-        <meshStandardMaterial color="#5c616a" roughness={0.8} />
+        <meshStandardMaterial color="#67849e" roughness={0.8} />
       </mesh>
       <mesh position={[1.18, 0.05, -0.18]}>
         <boxGeometry args={[0.12, 0.008, 0.82]} />
-        <meshStandardMaterial color="#5c616a" roughness={0.8} />
+        <meshStandardMaterial color="#67849e" roughness={0.8} />
       </mesh>
 
-      {/* Hinged Space Grey Display Lid (Starts Closed -> Opens on Scroll) */}
+      {/* Hinged Light Blue Display Lid (Starts Closed -> Opens on Scroll) */}
       <group ref={lidRef} position={[0, 0.055, -0.89]} rotation={[Math.PI / 2, 0, 0]}>
-        {/* Outer Space Grey Lid Shell */}
+        {/* Outer Light Blue Lid Shell */}
         <RoundedBox args={[2.65, 1.72, 0.055]} radius={0.035} smoothness={5} position={[0, 0.86, 0]}>
-          <meshPhysicalMaterial color="#8f959f" roughness={0.26} metalness={0.85} clearcoat={0.55} />
+          <meshPhysicalMaterial color="#aad0f0" roughness={0.24} metalness={0.8} clearcoat={0.65} />
         </RoundedBox>
 
         {/* Minimal Metallic Emblem on Outer Closed Lid */}
         <mesh position={[0, 0.86, -0.03]}>
           <octahedronGeometry args={[0.16, 0]} />
-          <meshPhysicalMaterial color="#d4d8df" roughness={0.12} metalness={0.95} clearcoat={1} />
+          <meshPhysicalMaterial color="#e4f0fa" roughness={0.1} metalness={0.95} clearcoat={1} />
         </mesh>
 
         {/* Glossy Black Display Bezel */}
@@ -336,7 +336,7 @@ export default function StoryCanvas({ scrollProgress }) {
 
         <ambientLight intensity={1.45} />
         <directionalLight position={[5, 8, 7]} intensity={2.2} color="#fffaf2" />
-        <pointLight position={[-4, 3, 5]} intensity={1.4} color="#c45d28" />
+        <pointLight position={[-4, 3, 5]} intensity={1.4} color="#93c5fd" />
         <pointLight position={[4, 2, -12]} intensity={1.2} color="#0e7490" />
         <pointLight position={[-4, 2, -26]} intensity={1.2} color="#047857" />
 
