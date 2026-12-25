@@ -128,8 +128,21 @@ export default function App() {
             </div>
           </motion.div>
 
-          {/* Clean space for the 3D Distributed Tech Cluster */}
-          <div className="hero-stage-spacer" />
+          {/* Editorial Portrait */}
+          <motion.div
+            className="hero-portrait-wrap"
+            initial={{ opacity: 0, scale: 0.96, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="portrait-card">
+              <img
+                src="/sachin-photo.jpg"
+                alt="Sachin Yadav — Full-Stack & AI Developer"
+                className="portrait-img"
+              />
+            </div>
+          </motion.div>
         </section>
 
         {/* JOURNEY & EXPERIENCE */}
