@@ -95,9 +95,9 @@ function DistributedTechCluster({ scrollProgress, interactive }) {
     const p = scrollProgress.current;
 
     if (groupRef.current) {
-      const targetX = p < 0.18 ? 1.9 : p < 0.45 ? -1.95 : p < 0.72 ? 1.95 : 0;
-      const targetY = Math.sin(p * Math.PI * 2) * 0.25 + 0.1;
-      const targetZ = p > 0.82 ? 0.5 : 0;
+      const targetX = p < 0.18 ? 2.35 : p < 0.45 ? -2.2 : p < 0.72 ? 2.25 : 0;
+      const targetY = Math.sin(p * Math.PI * 2) * 0.22 + 0.12;
+      const targetZ = p > 0.82 ? 0.35 : 0;
 
       groupRef.current.position.x = THREE.MathUtils.lerp(groupRef.current.position.x, targetX, delta * 2.2);
       groupRef.current.position.y = THREE.MathUtils.lerp(groupRef.current.position.y, targetY, delta * 2.2);
@@ -191,10 +191,10 @@ export default function StoryCanvas({ scrollProgress, interactive }) {
         <color attach="background" args={['#f7f4ee']} />
         <fog attach="fog" args={['#f7f4ee', 7, 17]} />
 
-        <ambientLight intensity={0.95} />
-        <directionalLight position={[5, 7, 5]} intensity={1.7} color="#fffaf0" />
-        <pointLight position={[-4, 2, 4]} intensity={1.2} color="#c45d28" />
-        <pointLight position={[4, -2, 3]} intensity={1.0} color="#0e7490" />
+        <ambientLight intensity={1.35} />
+        <directionalLight position={[4, 6, 7]} intensity={2.1} color="#fffaf2" />
+        <pointLight position={[-3, 2, 5]} intensity={1.5} color="#e08d58" />
+        <pointLight position={[4, -1, 4]} intensity={1.2} color="#38bdf8" />
 
         <TechCircuitGrid scrollProgress={scrollProgress} />
         <DistributedTechCluster scrollProgress={scrollProgress} interactive={interactive} />

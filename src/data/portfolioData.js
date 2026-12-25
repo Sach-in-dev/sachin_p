@@ -1,10 +1,10 @@
 export const CHAPTERS = [
-  { id: 'prologue', code: '00', label: 'Prologue' },
-  { id: 'origin', code: '01', label: 'Origin' },
-  { id: 'arsenal', code: '02', label: 'Arsenal' },
-  { id: 'chronicles', code: '03', label: 'Chronicles' },
-  { id: 'discipline', code: '04', label: 'Discipline' },
-  { id: 'connect', code: '05', label: 'Connect' },
+  { id: 'hero', code: '01', label: 'Intro' },
+  { id: 'journey', code: '02', label: 'Journey' },
+  { id: 'skills', code: '03', label: 'Skills' },
+  { id: 'projects', code: '04', label: 'Projects' },
+  { id: 'security', code: '05', label: 'Security' },
+  { id: 'contact', code: '06', label: 'Contact' },
 ];
 
 export const PROFILE = {
@@ -18,10 +18,10 @@ export const PROFILE = {
   resumeUrl: '/sachin_resume.pdf',
   headline: 'Engineering intelligent systems that turn manual bottlenecks into autonomous craft.',
   summary:
-    'Full Stack Developer pursuing an MCA (BCA, 8.7 CGPA) with hands-on production experience since 2023 at Binary Stitch — shipping scalable web platforms, AI/ML automation pipelines, conversational assistants, analytics dashboards, and VAPT-hardened enterprise workflows.',
+    'Full Stack Developer pursuing an MCA (BCA, 8.7 CGPA) with hands-on production experience since 2023 at Binary Stitch — building scalable web applications, AI/ML automation pipelines, analytics dashboards, and VAPT-tested enterprise workflows.',
   stats: [
-    { value: '2023–Now', label: 'Production Experience' },
-    { value: '9+', label: 'Shipped Systems' },
+    { value: '2023–Now', label: 'At Binary Stitch' },
+    { value: '9+', label: 'Shipped Projects' },
     { value: '8.7 CGPA', label: 'BCA Distinction' },
   ],
 };

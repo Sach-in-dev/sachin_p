@@ -33,8 +33,7 @@ export default function App() {
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, { stiffness: 120, damping: 24, restDelta: 0.001 });
 
-  const [activeChapter, setActiveChapter] = useState('prologue');
-  const [interactive3D, setInteractive3D] = useState(false);
+  const [activeChapter, setActiveChapter] = useState('hero');
   const [selectedFilter, setSelectedFilter] = useState('All');
   const [activeProject, setActiveProject] = useState(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -83,44 +82,39 @@ export default function App() {
   return (
     <>
       <motion.div className="scroll-progress-bar" style={{ scaleX: smoothProgress, width: '100%' }} />
-      <StoryCanvas scrollProgress={scrollProgressRef} interactive={interactive3D} />
+      <StoryCanvas scrollProgress={scrollProgressRef} interactive={false} />
       <div className="grain-overlay" />
 
-      <Navbar
-        activeChapter={activeChapter}
-        interactive3D={interactive3D}
-        onToggle3D={() => setInteractive3D((v) => !v)}
-        onJump={jumpTo}
-      />
-
+      <Navbar activeChapter={activeChapter} onJump={jumpTo} />
       <ChapterRail activeChapter={activeChapter} onJump={jumpTo} />
 
       <main className="story-shell">
-        {/* CHAPTER 00 — PROLOGUE / HERO */}
-        <section id="prologue" className="hero-section">
+        {/* HERO */}
+        <section id="hero" className="hero-section">
           <motion.div
-            initial={{ opacity: 0, y: 28 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="chapter-eyebrow">Chapter 00 • The Signal</div>
-            <h1 className="hero-title">
-              Crafting{' '}
+            <div className="chapter-eyebrow">Mumbai, India • Full-Stack &amp; AI Developer</div>
+            <h1 className="hero-title" style={{ fontSize: 'clamp(2.5rem, 4.8vw, 4.2rem)', lineHeight: 1.04 }}>
+              Hi, I&apos;m{' '}
               <span className="font-serif-italic" style={{ color: 'var(--accent-copper)', fontWeight: 400 }}>
-                intelligent
-              </span>{' '}
-              systems &amp; resilient web craft.
+                Sachin Yadav
+              </span>
+              .<br />
+              I build AI &amp; web systems.
             </h1>
             <p className="chapter-lead">{PROFILE.summary}</p>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.9rem', marginTop: '2rem' }}>
-              <button type="button" className="btn-primary" onClick={() => jumpTo('chronicles')}>
-                <span>Explore the Chronicles</span>
+              <button type="button" className="btn-primary" onClick={() => jumpTo('projects')}>
+                <span>View Projects</span>
                 <ArrowDownRight size={17} />
               </button>
-              <button type="button" className="btn-ghost" onClick={() => jumpTo('connect')}>
+              <button type="button" className="btn-ghost" onClick={() => jumpTo('contact')}>
                 <Mail size={15} />
-                <span>Start a Conversation</span>
+                <span>Contact Me</span>
               </button>
             </div>
 
@@ -134,46 +128,29 @@ export default function App() {
             </div>
           </motion.div>
 
-          {/* Right column leaves breathing room for the 3D Architectural Core */}
-          <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'flex-end', minHeight: '280px' }}>
-            <motion.div
-              className="glass-card"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.35, duration: 0.6 }}
-              style={{ padding: '1.15rem 1.35rem', maxWidth: '300px' }}
-            >
-              <div className="font-mono-tech" style={{ fontSize: '0.7rem', color: 'var(--accent-cyan)', marginBottom: '0.35rem' }}>
-                LIVE TELEMETRY // 3D STAGE
-              </div>
-              <p style={{ fontSize: '0.84rem', color: 'var(--ink-muted)', lineHeight: 1.55 }}>
-                Scroll through the chapters to morph the 3D neural core, or click{' '}
-                <strong style={{ color: 'var(--ink-alabaster)' }}>Inspect 3D</strong> in the top bar to orbit freely.
-              </p>
-            </motion.div>
-          </div>
+          {/* Clean space for the 3D Distributed Tech Cluster */}
+          <div style={{ minHeight: '320px' }} />
         </section>
 
-        {/* CHAPTER 01 — ORIGIN & EXPERIENCE */}
-        <section id="origin" className="chapter-section">
+        {/* JOURNEY & EXPERIENCE */}
+        <section id="journey" className="chapter-section">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6 }}
           >
-            <div className="chapter-eyebrow">Chapter 01 • Origin &amp; Trajectory</div>
+            <div className="chapter-eyebrow">Experience &amp; Education</div>
             <h2 className="chapter-heading">
-              From{' '}
+              My{' '}
               <span className="font-serif-italic" style={{ color: 'var(--accent-gold)' }}>
-                curiosity
+                engineering
               </span>{' '}
-              to production-grade delivery.
+              journey.
             </h2>
             <p className="chapter-lead">
-              Based in Mumbai, my journey blends formal computer applications training with real-world client engineering
-              since 2023 at Binary Stitch — shipping everything from AI CAPTCHA solvers to enterprise analytics and VAPT
-              audits.
+              Combining computer applications academics with production software delivery since 2023 at Binary Stitch —
+              building AI automation, full-stack platforms, and security-audited enterprise workflows.
             </p>
           </motion.div>
 
@@ -219,25 +196,25 @@ export default function App() {
           </div>
         </section>
 
-        {/* CHAPTER 02 — THE ARSENAL (SKILLS) */}
-        <section id="arsenal" className="chapter-section">
+        {/* SKILLS */}
+        <section id="skills" className="chapter-section">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6 }}
           >
-            <div className="chapter-eyebrow">Chapter 02 • The Arsenal</div>
+            <div className="chapter-eyebrow">Technical Skills</div>
             <h2 className="chapter-heading">
-              A polyglot stack built for{' '}
+              Tech stack &amp;{' '}
               <span className="font-serif-italic" style={{ color: 'var(--accent-copper)' }}>
-                speed, scale &amp; intelligence
+                capabilities
               </span>
               .
             </h2>
             <p className="chapter-lead">
-              Every layer of the stack — from React interfaces and FastAPI/CodeIgniter services to OpenAI, Hugging Face
-              pipelines, SQL/NoSQL data engines, and security hardening.
+              End-to-end engineering across React interfaces, Python/PHP/Node backends, OpenAI &amp; Hugging Face
+              pipelines, SQL/NoSQL databases, and cloud tooling.
             </p>
           </motion.div>
 
@@ -270,25 +247,25 @@ export default function App() {
           </div>
         </section>
 
-        {/* CHAPTER 03 — THE CHRONICLES (PROJECTS) */}
-        <section id="chronicles" className="chapter-section">
+        {/* PROJECTS */}
+        <section id="projects" className="chapter-section">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.6 }}
           >
-            <div className="chapter-eyebrow">Chapter 03 • The Chronicles</div>
+            <div className="chapter-eyebrow">Projects</div>
             <h2 className="chapter-heading">
-              Selected{' '}
+              Featured{' '}
               <span className="font-serif-italic" style={{ color: 'var(--accent-cyan)' }}>
-                case studies
-              </span>{' '}
-              in production.
+                work &amp; case studies
+              </span>
+              .
             </h2>
             <p className="chapter-lead">
-              Click any chronicle to open the full engineering breakdown — from initial bottleneck and technical blocker
-              to shipped production outcome.
+              Click any project card to read the full engineering story — the challenge, technical blocker, solution, and
+              production outcome.
             </p>
 
             <div className="filter-bar">
@@ -364,7 +341,7 @@ export default function App() {
                       className="font-mono-tech"
                       style={{ fontSize: '0.74rem', color: 'var(--accent-copper)', display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}
                     >
-                      Read Story <ArrowUpRight size={14} />
+                      Read Case Study <ArrowUpRight size={14} />
                     </span>
                   </div>
                 </div>
@@ -373,25 +350,24 @@ export default function App() {
           </div>
         </section>
 
-        {/* CHAPTER 04 — THE DISCIPLINE */}
-        <section id="discipline" className="chapter-section">
+        {/* SECURITY & DELIVERY */}
+        <section id="security" className="chapter-section">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6 }}
           >
-            <div className="chapter-eyebrow">Chapter 04 • Engineering Discipline</div>
+            <div className="chapter-eyebrow">Security &amp; Delivery</div>
             <h2 className="chapter-heading">
-              Beyond syntax:{' '}
+              Security,{' '}
               <span className="font-serif-italic" style={{ color: 'var(--accent-emerald)' }}>
-                security, clarity &amp; ownership
+                clarity &amp; ownership
               </span>
               .
             </h2>
             <p className="chapter-lead">
-              Great software isn’t just shipped — it’s threat-modeled, documented, and aligned with real business
-              outcomes.
+              From VAPT security assessments to client requirement analysis and API architecture.
             </p>
           </motion.div>
 
@@ -422,8 +398,8 @@ export default function App() {
           </div>
         </section>
 
-        {/* CHAPTER 05 — EPILOGUE / CONNECT */}
-        <section id="connect" className="chapter-section" style={{ minHeight: '80vh' }}>
+        {/* CONTACT */}
+        <section id="contact" className="chapter-section" style={{ minHeight: '80vh' }}>
           <motion.div
             className="glass-card"
             initial={{ opacity: 0, y: 24 }}
@@ -432,16 +408,16 @@ export default function App() {
             transition={{ duration: 0.6 }}
             style={{ padding: '3rem 2.5rem' }}
           >
-            <div className="chapter-eyebrow">Chapter 05 • Epilogue</div>
+            <div className="chapter-eyebrow">Get In Touch</div>
             <h2 className="chapter-heading" style={{ maxWidth: '720px' }}>
-              Let’s build your next{' '}
+              Let&apos;s build something{' '}
               <span className="font-serif-italic" style={{ color: 'var(--accent-copper)' }}>
-                unfair advantage
-              </span>
-              .
+                impactful
+              </span>{' '}
+              together.
             </h2>
             <p className="chapter-lead" style={{ marginBottom: '2rem' }}>
-              Open to full-stack engineering roles, AI automation consulting, and high-impact product collaborations.
+              Open to full-stack engineering roles, AI automation projects, and product collaborations.
             </p>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center', marginBottom: '2.25rem' }}>
@@ -485,7 +461,7 @@ export default function App() {
                 <Phone size={14} color="var(--accent-copper)" /> {PROFILE.phone}
               </span>
               <span style={{ marginLeft: 'auto', color: 'var(--ink-dim)' }}>
-                © {new Date().getFullYear()} {PROFILE.name} • React &amp; Three.js
+                © {new Date().getFullYear()} {PROFILE.name}
               </span>
             </div>
           </motion.div>
