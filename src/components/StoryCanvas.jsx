@@ -1,58 +1,65 @@
 import React, { useRef, useMemo } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { Float, Sparkles, OrbitControls } from '@react-three/drei';
+import { Float, Line, Sparkles, OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
 
-function KineticWaveTerrain({ scrollProgress }) {
-  const meshRef = useRef();
-  const { pointer } = useThree();
+function TechCircuitGrid({ scrollProgress }) {
+  const gridRef = useRef();
+  const pulseRef = useRef();
 
-  const { geometry, basePositions } = useMemo(() => {
-    const geo = new THREE.PlaneGeometry(18, 12, 56, 36);
-    const pos = geo.attributes.position.array.slice();
-    return { geometry: geo, basePositions: pos };
+  const busLines = useMemo(() => {
+    const lines = [];
+    for (let i = -6; i <= 6; i += 2) {
+      lines.push([
+        [-7, 0, i],
+        [7, 0, i],
+      ]);
+      lines.push([
+        [i, 0, -7],
+        [i, 0, 7],
+      ]);
+    }
+    return lines;
   }, []);
 
   useFrame((state) => {
-    if (!meshRef.current) return;
     const t = state.clock.getElapsedTime();
     const p = scrollProgress.current;
-    const posAttr = meshRef.current.geometry.attributes.position;
-    const arr = posAttr.array;
-
-    for (let i = 0; i < arr.length; i += 3) {
-      const x = basePositions[i];
-      const y = basePositions[i + 1];
-      const wave1 = Math.sin(x * 0.55 + t * 0.75 + p * 4.0) * 0.35;
-      const wave2 = Math.cos(y * 0.65 - t * 0.55) * 0.25;
-      const ripple = Math.sin((x - pointer.x * 3) * 0.9 + (y - pointer.y * 2) * 0.9) * 0.12;
-      arr[i + 2] = wave1 + wave2 + ripple;
+    if (gridRef.current) {
+      gridRef.current.rotation.z = Math.sin(t * 0.15) * 0.04 + p * 0.25;
+      gridRef.current.position.y = -2.25 + Math.sin(t * 0.4) * 0.08;
     }
-    posAttr.needsUpdate = true;
+    if (pulseRef.current) {
+      pulseRef.current.position.x = Math.sin(t * 0.9) * 4.5;
+      pulseRef.current.position.z = Math.cos(t * 0.7) * 4.5;
+    }
   });
 
   return (
-    <mesh
-      ref={meshRef}
-      geometry={geometry}
-      position={[0, -2.1, -2.8]}
-      rotation={[-Math.PI / 2.6, 0, 0]}
-    >
-      <meshStandardMaterial
-        color="#c45d28"
-        wireframe
-        transparent
-        opacity={0.18}
-        roughness={0.5}
-      />
-    </mesh>
+    <group ref={gridRef} position={[0, -2.25, -2.2]} rotation={[0.32, 0.35, 0]}>
+      {busLines.map((pts, idx) => (
+        <Line
+          key={idx}
+          points={pts}
+          color={idx % 2 === 0 ? '#c45d28' : '#0e7490'}
+          lineWidth={0.9}
+          transparent
+          opacity={0.18}
+        />
+      ))}
+
+      {/* Traveling Data Packet Pulse */}
+      <mesh ref={pulseRef} position={[0, 0.06, 0]}>
+        <boxGeometry args={[0.16, 0.16, 0.16]} />
+        <meshStandardMaterial color="#c45d28" emissive="#c45d28" emissiveIntensity={0.6} />
+      </mesh>
+    </group>
   );
 }
 
-function SculptedStudioPiece({ scrollProgress, interactive }) {
+function DistributedTechCluster({ scrollProgress, interactive }) {
   const groupRef = useRef();
-  const knotMatRef = useRef();
-  const haloRef = useRef();
+  const coreMatRef = useRef();
   const { pointer } = useThree();
 
   const copperColor = useMemo(() => new THREE.Color('#c45d28'), []);
@@ -60,13 +67,36 @@ function SculptedStudioPiece({ scrollProgress, interactive }) {
   const emeraldColor = useMemo(() => new THREE.Color('#047857'), []);
   const targetColor = useMemo(() => new THREE.Color('#c45d28'), []);
 
+  // Deterministic 3D network topology nodes & edges
+  const { nodes, edges } = useMemo(() => {
+    const pts = [];
+    const count = 12;
+    for (let i = 0; i < count; i++) {
+      const phi = Math.acos(1 - (2 * (i + 0.5)) / count);
+      const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+      const r = 1.75 + (i % 3) * 0.28;
+      pts.push([
+        r * Math.sin(phi) * Math.cos(theta),
+        r * Math.cos(phi),
+        r * Math.sin(phi) * Math.sin(theta),
+      ]);
+    }
+
+    const linkPairs = [];
+    for (let i = 0; i < count; i++) {
+      linkPairs.push([[0, 0, 0], pts[i]]);
+      linkPairs.push([pts[i], pts[(i + 1) % count]]);
+      linkPairs.push([pts[i], pts[(i + 3) % count]]);
+    }
+    return { nodes: pts, edges: linkPairs };
+  }, []);
+
   useFrame((state, delta) => {
-    const t = state.clock.getElapsedTime();
     const p = scrollProgress.current;
 
     if (groupRef.current) {
       const targetX = p < 0.18 ? 1.9 : p < 0.45 ? -1.95 : p < 0.72 ? 1.95 : 0;
-      const targetY = Math.cos(p * Math.PI * 2) * 0.25 + 0.15;
+      const targetY = Math.sin(p * Math.PI * 2) * 0.25 + 0.1;
       const targetZ = p > 0.82 ? 0.5 : 0;
 
       groupRef.current.position.x = THREE.MathUtils.lerp(groupRef.current.position.x, targetX, delta * 2.2);
@@ -74,26 +104,21 @@ function SculptedStudioPiece({ scrollProgress, interactive }) {
       groupRef.current.position.z = THREE.MathUtils.lerp(groupRef.current.position.z, targetZ, delta * 2.2);
 
       if (!interactive) {
-        groupRef.current.rotation.y += delta * (0.28 + p * 0.35);
+        groupRef.current.rotation.y += delta * (0.24 + p * 0.28);
         groupRef.current.rotation.x = THREE.MathUtils.lerp(
           groupRef.current.rotation.x,
-          pointer.y * 0.3 + p * 0.7,
+          pointer.y * 0.28 + p * 0.6,
           delta * 2.5
         );
         groupRef.current.rotation.z = THREE.MathUtils.lerp(
           groupRef.current.rotation.z,
-          -pointer.x * 0.25,
+          -pointer.x * 0.22,
           delta * 2.5
         );
       }
     }
 
-    if (haloRef.current) {
-      haloRef.current.rotation.z = -t * 0.35;
-      haloRef.current.rotation.x = Math.PI / 2.4 + Math.sin(t * 0.5) * 0.12;
-    }
-
-    if (knotMatRef.current) {
+    if (coreMatRef.current) {
       if (p < 0.33) {
         targetColor.copy(copperColor).lerp(tealColor, p / 0.33);
       } else if (p < 0.66) {
@@ -101,49 +126,55 @@ function SculptedStudioPiece({ scrollProgress, interactive }) {
       } else {
         targetColor.copy(emeraldColor).lerp(copperColor, (p - 0.66) / 0.34);
       }
-      knotMatRef.current.color.lerp(targetColor, delta * 3);
+      coreMatRef.current.color.lerp(targetColor, delta * 3);
     }
   });
 
   return (
-    <group ref={groupRef} position={[1.9, 0.15, 0]}>
-      <Float speed={1.6} rotationIntensity={0.35} floatIntensity={0.65}>
-        {/* Sculpted Ceramic-Metallic Torus Knot */}
-        <mesh castShadow>
-          <torusKnotGeometry args={[0.92, 0.26, 180, 28, 2, 3]} />
+    <group ref={groupRef} position={[1.9, 0.1, 0]}>
+      <Float speed={1.5} rotationIntensity={0.25} floatIntensity={0.5}>
+        {/* Central Compute / Processor Core */}
+        <mesh>
+          <boxGeometry args={[0.92, 0.92, 0.92]} />
           <meshPhysicalMaterial
-            ref={knotMatRef}
+            ref={coreMatRef}
             color="#c45d28"
-            roughness={0.22}
-            metalness={0.35}
+            roughness={0.2}
+            metalness={0.4}
             clearcoat={0.9}
             clearcoatRoughness={0.12}
           />
         </mesh>
 
-        {/* Architectural Outer Halo */}
-        <mesh ref={haloRef}>
-          <torusGeometry args={[1.95, 0.015, 16, 120]} />
-          <meshStandardMaterial color="#151311" transparent opacity={0.25} roughness={0.3} />
+        {/* Outer Wireframe Server Chassis */}
+        <mesh scale={1.38}>
+          <boxGeometry args={[0.92, 0.92, 0.92]} />
+          <meshStandardMaterial color="#151311" wireframe transparent opacity={0.28} />
         </mesh>
 
-        {/* Floating Geometric Prisms */}
-        {[0, 1, 2, 3, 4].map((idx) => {
-          const angle = (idx * Math.PI * 2) / 5;
-          return (
-            <mesh
-              key={idx}
-              position={[Math.cos(angle) * 1.95, Math.sin(angle * 2) * 0.45, Math.sin(angle) * 1.95]}
-            >
-              <octahedronGeometry args={[0.09, 0]} />
-              <meshStandardMaterial
-                color={idx % 2 === 0 ? '#c45d28' : '#0e7490'}
-                roughness={0.25}
-                metalness={0.5}
-              />
-            </mesh>
-          );
-        })}
+        {/* Network Topology Edges */}
+        {edges.map((pair, idx) => (
+          <Line
+            key={idx}
+            points={pair}
+            color={idx % 2 === 0 ? '#0e7490' : '#c45d28'}
+            lineWidth={1}
+            transparent
+            opacity={0.32}
+          />
+        ))}
+
+        {/* Distributed Compute Nodes (Cubes & Octahedrons) */}
+        {nodes.map((pos, idx) => (
+          <mesh key={idx} position={pos}>
+            {idx % 2 === 0 ? <boxGeometry args={[0.16, 0.16, 0.16]} /> : <octahedronGeometry args={[0.12, 0]} />}
+            <meshStandardMaterial
+              color={idx % 3 === 0 ? '#c45d28' : idx % 3 === 1 ? '#0e7490' : '#047857'}
+              roughness={0.25}
+              metalness={0.5}
+            />
+          </mesh>
+        ))}
       </Float>
     </group>
   );
@@ -153,7 +184,7 @@ export default function StoryCanvas({ scrollProgress, interactive }) {
   return (
     <div className={`canvas-backdrop ${interactive ? 'interactive' : ''}`} aria-hidden={!interactive}>
       <Canvas
-        camera={{ position: [0, 0.4, 6.4], fov: 46 }}
+        camera={{ position: [0, 0.4, 6.5], fov: 46 }}
         dpr={[1, 2]}
         gl={{ antialias: true, alpha: true }}
       >
@@ -165,11 +196,11 @@ export default function StoryCanvas({ scrollProgress, interactive }) {
         <pointLight position={[-4, 2, 4]} intensity={1.2} color="#c45d28" />
         <pointLight position={[4, -2, 3]} intensity={1.0} color="#0e7490" />
 
-        <KineticWaveTerrain scrollProgress={scrollProgress} />
-        <SculptedStudioPiece scrollProgress={scrollProgress} interactive={interactive} />
+        <TechCircuitGrid scrollProgress={scrollProgress} />
+        <DistributedTechCluster scrollProgress={scrollProgress} interactive={interactive} />
 
-        <Sparkles count={75} scale={12} size={1.8} speed={0.25} opacity={0.35} color="#c45d28" />
-        <Sparkles count={50} scale={14} size={1.4} speed={0.2} opacity={0.28} color="#0e7490" />
+        <Sparkles count={70} scale={12} size={1.6} speed={0.25} opacity={0.32} color="#0e7490" />
+        <Sparkles count={45} scale={13} size={1.4} speed={0.2} opacity={0.28} color="#c45d28" />
 
         {interactive && <OrbitControls enableZoom={false} enablePan={false} autoRotate autoRotateSpeed={0.65} />}
       </Canvas>
