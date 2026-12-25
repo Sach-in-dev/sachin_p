@@ -3,43 +3,37 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Float, RoundedBox, Line, Sparkles } from '@react-three/drei';
 import * as THREE from 'three';
 
-/**
- * Generates crisp high-DPI CanvasTexture for MacBook Pro screen & 3D Journey plaques.
- */
 function createScreenTexture() {
   const canvas = document.createElement('canvas');
   canvas.width = 1024;
   canvas.height = 640;
   const ctx = canvas.getContext('2d');
 
-  // macOS dark developer backdrop
   const grad = ctx.createLinearGradient(0, 0, 1024, 640);
-  grad.addColorStop(0, '#121316');
+  grad.addColorStop(0, '#111216');
   grad.addColorStop(1, '#1c1816');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 1024, 640);
 
-  // Top macOS menu bar
+  // macOS top bar
   ctx.fillStyle = 'rgba(255,255,255,0.06)';
   ctx.fillRect(0, 0, 1024, 38);
   ctx.fillStyle = '#e5e0d8';
   ctx.font = '600 16px "Plus Jakarta Sans", sans-serif';
-  ctx.fillText('sachin-yadav.dev', 28, 25);
+  ctx.fillText('sachin-yadav.dev — journey.tsx', 28, 25);
   ctx.fillStyle = '#e08d58';
   ctx.font = '500 14px "JetBrains Mono", monospace';
-  ctx.fillText('● LIVE  |  MUMBAI  |  FULL-STACK & AI', 680, 24);
+  ctx.fillText('● MUMBAI  |  FULL-STACK & AI', 710, 24);
 
   // Window traffic lights
-  const dots = ['#ff5f56', '#ffbd2e', '#27c93f'];
-  dots.forEach((c, i) => {
+  ['#ff5f56', '#ffbd2e', '#27c93f'].forEach((c, i) => {
     ctx.beginPath();
-    ctx.arc(44 + i * 24, 82, 8, 0, Math.PI * 2);
+    ctx.arc(46 + i * 24, 82, 8, 0, Math.PI * 2);
     ctx.fillStyle = c;
     ctx.fill();
   });
 
-  // Terminal / Code Editor Panel
-  ctx.strokeStyle = 'rgba(224,141,88,0.3)';
+  ctx.strokeStyle = 'rgba(224,141,88,0.35)';
   ctx.lineWidth = 2;
   ctx.strokeRect(28, 60, 968, 540);
 
@@ -51,7 +45,7 @@ function createScreenTexture() {
     { text: '  "2023–Now" : "Full Stack Developer @ Binary Stitch",', color: '#6ee7b7', y: 340 },
     { text: '  "2026–Now" : "MCA + AI Automation & VAPT Security",', color: '#e08d58', y: 385 },
     { text: '  "shipped"  : ["HDFC Life AI", "SprintCart", "NyaayVaad", "26 Retails"]', color: '#7dd3fc', y: 430 },
-    { text: '$ scroll --to-explore-journey _', color: '#6ee7b7', y: 505 },
+    { text: '$ entering workspace... _', color: '#6ee7b7', y: 505 },
   ];
 
   ctx.font = '500 22px "JetBrains Mono", monospace';
@@ -72,26 +66,21 @@ function createPlaqueTexture(eyebrow, title, subtitle, accentColor) {
   canvas.height = 420;
   const ctx = canvas.getContext('2d');
 
-  // Frosted ivory card
-  ctx.fillStyle = 'rgba(255, 253, 249, 0.94)';
+  ctx.fillStyle = 'rgba(255, 253, 249, 0.95)';
   ctx.fillRect(0, 0, 768, 420);
 
-  // Subtle accent border
   ctx.strokeStyle = accentColor;
   ctx.lineWidth = 6;
   ctx.strokeRect(10, 10, 748, 400);
 
-  // Eyebrow badge
   ctx.fillStyle = accentColor;
   ctx.font = '700 22px "JetBrains Mono", monospace';
   ctx.fillText(eyebrow.toUpperCase(), 48, 86);
 
-  // Main title
   ctx.fillStyle = '#151311';
   ctx.font = '700 44px "Syne", sans-serif';
   ctx.fillText(title, 48, 165);
 
-  // Subtitle lines
   ctx.fillStyle = '#585149';
   ctx.font = '400 25px "Plus Jakarta Sans", sans-serif';
   const words = subtitle.split(' ');
@@ -116,21 +105,16 @@ function createPlaqueTexture(eyebrow, title, subtitle, accentColor) {
 }
 
 /**
- * Station 1 (z = 0.6): Sleek 3D MacBook Pro (Space Black Aluminum)
+ * Space Grey MacBook Pro:
+ * - Starts closed at scroll = 0
+ * - Hinges open smoothly on initial scroll (0 -> 0.14)
+ * - Camera zooms straight inside the screen (0.14 -> 0.28) where the entire journey unfolds
  */
-function MacBookPro3D() {
+function SpaceGreyMacBookPro({ scrollProgress }) {
   const laptopRef = useRef();
+  const lidRef = useRef();
   const screenTex = useMemo(() => createScreenTexture(), []);
 
-  useFrame((state) => {
-    const t = state.clock.getElapsedTime();
-    if (laptopRef.current) {
-      laptopRef.current.rotation.y = -0.34 + Math.sin(t * 0.45) * 0.04;
-      laptopRef.current.position.y = -0.45 + Math.sin(t * 0.9) * 0.05;
-    }
-  });
-
-  // Individual keycaps grid for authentic MacBook Pro keyboard look
   const keyRows = useMemo(() => {
     const rows = [];
     for (let r = 0; r < 5; r++) {
@@ -144,47 +128,81 @@ function MacBookPro3D() {
     return rows;
   }, []);
 
+  useFrame((state, delta) => {
+    const t = state.clock.getElapsedTime();
+    const p = scrollProgress.current;
+
+    if (laptopRef.current) {
+      // Gently face the camera straight on as we prepare to zoom into the screen
+      const alignProgress = THREE.MathUtils.clamp((p - 0.08) / 0.14, 0, 1);
+      const targetRotY = THREE.MathUtils.lerp(-0.38, 0, alignProgress);
+      const targetRotX = THREE.MathUtils.lerp(0.24, 0.06, alignProgress);
+
+      laptopRef.current.rotation.y = THREE.MathUtils.lerp(
+        laptopRef.current.rotation.y,
+        targetRotY + Math.sin(t * 0.4) * 0.025,
+        delta * 3.5
+      );
+      laptopRef.current.rotation.x = THREE.MathUtils.lerp(laptopRef.current.rotation.x, targetRotX, delta * 3.5);
+      laptopRef.current.position.y = -0.45 + Math.sin(t * 0.85) * 0.04;
+    }
+
+    if (lidRef.current) {
+      // Lid starts CLOSED (Math.PI / 2) and opens smoothly as user scrolls (0 -> 0.13)
+      const openProgress = THREE.MathUtils.clamp(p / 0.13, 0, 1);
+      const easedOpen = 1 - Math.pow(1 - openProgress, 3);
+      const targetLidAngle = THREE.MathUtils.lerp(Math.PI / 2, -0.2, easedOpen);
+      lidRef.current.rotation.x = THREE.MathUtils.lerp(lidRef.current.rotation.x, targetLidAngle, delta * 5.0);
+    }
+  });
+
   return (
-    <group ref={laptopRef} position={[2.05, -0.45, 0.6]} rotation={[0.1, -0.34, 0]}>
-      {/* MacBook Pro Unibody Base (Space Black / Dark Anodized Aluminum) */}
+    <group ref={laptopRef} position={[2.0, -0.45, 0.6]} rotation={[0.24, -0.38, 0]}>
+      {/* Space Grey Anodized Aluminum Unibody Base */}
       <RoundedBox args={[2.65, 0.095, 1.82]} radius={0.035} smoothness={5} position={[0, 0, 0]}>
-        <meshPhysicalMaterial color="#2b2b2f" roughness={0.28} metalness={0.78} clearcoat={0.5} />
+        <meshPhysicalMaterial color="#8c929c" roughness={0.28} metalness={0.82} clearcoat={0.45} />
       </RoundedBox>
 
       {/* Recessed Keyboard Well */}
       <RoundedBox args={[2.16, 0.015, 0.84]} radius={0.015} position={[0, 0.048, -0.18]}>
-        <meshStandardMaterial color="#18181b" roughness={0.6} />
+        <meshStandardMaterial color="#3b3f46" roughness={0.55} />
       </RoundedBox>
 
-      {/* Individual Scissor-Switch Keycaps */}
+      {/* Scissor-Switch Keycaps */}
       {keyRows.map((k, idx) => (
         <mesh key={idx} position={[k.x, 0.06, k.z]}>
           <boxGeometry args={[0.125, 0.015, 0.115]} />
-          <meshStandardMaterial color="#111113" roughness={0.4} metalness={0.2} />
+          <meshStandardMaterial color="#1f2227" roughness={0.42} metalness={0.2} />
         </mesh>
       ))}
 
-      {/* Large Glass Force-Touch Trackpad */}
+      {/* Glass Force-Touch Trackpad (Space Grey Tint) */}
       <RoundedBox args={[0.92, 0.01, 0.56]} radius={0.018} position={[0, 0.05, 0.55]}>
-        <meshPhysicalMaterial color="#34343a" roughness={0.18} metalness={0.6} clearcoat={0.8} />
+        <meshPhysicalMaterial color="#7a808a" roughness={0.18} metalness={0.65} clearcoat={0.85} />
       </RoundedBox>
 
-      {/* Speaker Grilles Left & Right */}
+      {/* Left & Right Speaker Grilles */}
       <mesh position={[-1.18, 0.05, -0.18]}>
         <boxGeometry args={[0.12, 0.008, 0.82]} />
-        <meshStandardMaterial color="#1c1c20" roughness={0.8} />
+        <meshStandardMaterial color="#5c616a" roughness={0.8} />
       </mesh>
       <mesh position={[1.18, 0.05, -0.18]}>
         <boxGeometry args={[0.12, 0.008, 0.82]} />
-        <meshStandardMaterial color="#1c1c20" roughness={0.8} />
+        <meshStandardMaterial color="#5c616a" roughness={0.8} />
       </mesh>
 
-      {/* Hinged MacBook Pro Display Lid */}
-      <group position={[0, 0.05, -0.89]} rotation={[-0.2, 0, 0]}>
-        {/* Aluminum Lid Shell */}
+      {/* Hinged Space Grey Display Lid (Starts Closed -> Opens on Scroll) */}
+      <group ref={lidRef} position={[0, 0.055, -0.89]} rotation={[Math.PI / 2, 0, 0]}>
+        {/* Outer Space Grey Lid Shell */}
         <RoundedBox args={[2.65, 1.72, 0.055]} radius={0.035} smoothness={5} position={[0, 0.86, 0]}>
-          <meshPhysicalMaterial color="#27272b" roughness={0.25} metalness={0.82} clearcoat={0.6} />
+          <meshPhysicalMaterial color="#8f959f" roughness={0.26} metalness={0.85} clearcoat={0.55} />
         </RoundedBox>
+
+        {/* Minimal Metallic Emblem on Outer Closed Lid */}
+        <mesh position={[0, 0.86, -0.03]}>
+          <octahedronGeometry args={[0.16, 0]} />
+          <meshPhysicalMaterial color="#d4d8df" roughness={0.12} metalness={0.95} clearcoat={1} />
+        </mesh>
 
         {/* Glossy Black Display Bezel */}
         <mesh position={[0, 0.86, 0.029]}>
@@ -192,13 +210,13 @@ function MacBookPro3D() {
           <meshStandardMaterial color="#09090b" roughness={0.12} metalness={0.3} />
         </mesh>
 
-        {/* Liquid Retina XDR Screen Texture */}
+        {/* Liquid Retina XDR Screen */}
         <mesh position={[0, 0.85, 0.033]}>
           <planeGeometry args={[2.44, 1.52]} />
           <meshBasicMaterial map={screenTex} />
         </mesh>
 
-        {/* Iconic MacBook Pro Camera Notch */}
+        {/* MacBook Pro Camera Notch */}
         <mesh position={[0, 1.58, 0.036]}>
           <boxGeometry args={[0.32, 0.065, 0.005]} />
           <meshStandardMaterial color="#09090b" />
@@ -208,9 +226,6 @@ function MacBookPro3D() {
   );
 }
 
-/**
- * 3D Milestone Plaque Node along the Journey Corridor
- */
 function JourneyMilestone3D({ position, eyebrow, title, subtitle, accent, shape = 'octa' }) {
   const tex = useMemo(() => createPlaqueTexture(eyebrow, title, subtitle, accent), [eyebrow, title, subtitle, accent]);
   const meshRef = useRef();
@@ -226,7 +241,6 @@ function JourneyMilestone3D({ position, eyebrow, title, subtitle, accent, shape 
   return (
     <group position={position}>
       <Float speed={1.5} rotationIntensity={0.12} floatIntensity={0.35}>
-        {/* Floating 3D Milestone Card */}
         <RoundedBox args={[2.65, 1.45, 0.06]} radius={0.05} smoothness={4}>
           <meshPhysicalMaterial color="#ffffff" roughness={0.2} clearcoat={0.7} />
         </RoundedBox>
@@ -235,7 +249,6 @@ function JourneyMilestone3D({ position, eyebrow, title, subtitle, accent, shape 
           <meshBasicMaterial map={tex} />
         </mesh>
 
-        {/* Companion 3D Geometric Emblem */}
         <mesh ref={meshRef} position={[1.75, 0.35, 0.25]}>
           {shape === 'octa' && <octahedronGeometry args={[0.28, 0]} />}
           {shape === 'dodeca' && <dodecahedronGeometry args={[0.28, 0]} />}
@@ -248,19 +261,19 @@ function JourneyMilestone3D({ position, eyebrow, title, subtitle, accent, shape 
 }
 
 /**
- * Cinema Camera Flythrough Rig:
- * Starts framing the 3D MacBook Pro (z = 6.2), zooms straight into its screen,
- * then flies along your chronological Journey milestones.
+ * Cinema Camera Rig:
+ * 1) Frames Space Grey MacBook Pro while lid opens (0 -> 0.14)
+ * 2) Zooms directly into the MacBook Pro screen (0.14 -> 0.26)
+ * 3) Travels through your Career Journey milestones underneath/inside (-8.5 -> -34.0)
  */
 function CameraFlythroughRig({ scrollProgress }) {
   const { camera, pointer, size } = useThree();
   const isMobile = size.width < 768;
 
-  // Curved 3D Journey Rail
   const journeyRail = useMemo(() => {
     const pts = [];
     for (let i = 0; i <= 90; i++) {
-      const z = 2 - i * 0.44;
+      const z = -1.5 - i * 0.42;
       const x = Math.sin(i * 0.15) * 1.1;
       pts.push([x, -1.35, z]);
     }
@@ -269,17 +282,42 @@ function CameraFlythroughRig({ scrollProgress }) {
 
   useFrame((_, delta) => {
     const p = scrollProgress.current;
-    const targetZ = 6.3 - p * 38.0;
-    const swayX = isMobile ? 0 : Math.sin(p * Math.PI * 3.0) * 0.75;
-    const targetX = swayX + pointer.x * 0.3;
-    const targetY = 0.22 + Math.cos(p * Math.PI * 2) * 0.18 + pointer.y * 0.18;
 
-    camera.position.x = THREE.MathUtils.lerp(camera.position.x, targetX, delta * 3.0);
-    camera.position.y = THREE.MathUtils.lerp(camera.position.y, targetY, delta * 3.0);
-    camera.position.z = THREE.MathUtils.lerp(camera.position.z, targetZ, delta * 3.2);
+    let targetX = 0;
+    let targetY = 0.25;
+    let targetZ = 6.3;
+    let lookX = 0;
+    let lookY = 0.05;
+    let lookZ = 0;
 
-    const lookX = isMobile ? 0 : Math.sin(p * Math.PI * 3.0) * 0.35;
-    camera.lookAt(lookX, 0.05, camera.position.z - 6.0);
+    if (p < 0.24) {
+      // Phase 1: Hover at Hero -> zoom into open MacBook Pro screen
+      const zoomP = THREE.MathUtils.clamp((p - 0.1) / 0.14, 0, 1);
+      const laptopCenterX = isMobile ? 0.3 : 2.0;
+      targetX = THREE.MathUtils.lerp(0, laptopCenterX, zoomP) + pointer.x * 0.22;
+      targetY = THREE.MathUtils.lerp(0.35, 0.32, zoomP) + pointer.y * 0.15;
+      targetZ = THREE.MathUtils.lerp(6.3, 0.55, zoomP);
+
+      lookX = THREE.MathUtils.lerp(0.6, laptopCenterX, zoomP);
+      lookY = THREE.MathUtils.lerp(0.1, 0.3, zoomP);
+      lookZ = THREE.MathUtils.lerp(0, -1.2, zoomP);
+    } else {
+      // Phase 2: Inside/Under the MacBook Pro — flying through the Journey Corridor
+      const journeyP = (p - 0.24) / 0.76;
+      targetZ = -1.0 - journeyP * 34.5;
+      const swayX = isMobile ? 0 : Math.sin(journeyP * Math.PI * 2.5) * 0.85;
+      targetX = swayX + pointer.x * 0.28;
+      targetY = 0.2 + Math.cos(journeyP * Math.PI * 2) * 0.18 + pointer.y * 0.16;
+
+      lookX = isMobile ? 0 : Math.sin(journeyP * Math.PI * 2.5) * 0.35;
+      lookY = 0.05;
+      lookZ = targetZ - 6.0;
+    }
+
+    camera.position.x = THREE.MathUtils.lerp(camera.position.x, targetX, delta * 3.4);
+    camera.position.y = THREE.MathUtils.lerp(camera.position.y, targetY, delta * 3.4);
+    camera.position.z = THREE.MathUtils.lerp(camera.position.z, targetZ, delta * 3.4);
+    camera.lookAt(lookX, lookY, lookZ);
   });
 
   return <Line points={journeyRail} color="#c45d28" lineWidth={1.1} transparent opacity={0.22} />;
@@ -289,25 +327,25 @@ export default function StoryCanvas({ scrollProgress }) {
   return (
     <div className="canvas-backdrop" aria-hidden="true">
       <Canvas
-        camera={{ position: [0, 0.22, 6.3], fov: 45 }}
+        camera={{ position: [0, 0.35, 6.3], fov: 45 }}
         dpr={[1, 2]}
         gl={{ antialias: true, alpha: true }}
       >
         <color attach="background" args={['#f7f4ee']} />
         <fog attach="fog" args={['#f7f4ee', 6.5, 16.5]} />
 
-        <ambientLight intensity={1.4} />
-        <directionalLight position={[5, 7, 7]} intensity={2.1} color="#fffaf2" />
+        <ambientLight intensity={1.45} />
+        <directionalLight position={[5, 8, 7]} intensity={2.2} color="#fffaf2" />
         <pointLight position={[-4, 3, 5]} intensity={1.4} color="#c45d28" />
         <pointLight position={[4, 2, -12]} intensity={1.2} color="#0e7490" />
         <pointLight position={[-4, 2, -26]} intensity={1.2} color="#047857" />
 
         <CameraFlythroughRig scrollProgress={scrollProgress} />
 
-        {/* 1. Hero MacBook Pro */}
-        <MacBookPro3D />
+        {/* Space Grey MacBook Pro (Closed -> Opens -> Zoom Inside) */}
+        <SpaceGreyMacBookPro scrollProgress={scrollProgress} />
 
-        {/* 2. Journey Milestones Along the 3D Corridor */}
+        {/* Journey Milestones Inside the MacBook World */}
         <JourneyMilestone3D
           position={[-1.95, 0.15, -8.5]}
           eyebrow="2022 – 2025 • Foundation"
