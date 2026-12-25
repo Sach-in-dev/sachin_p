@@ -1,8 +1,8 @@
 :root {
   --bg-obsidian: #f7f4ee;
   --bg-stone: #efeae0;
-  --bg-card: rgba(255, 255, 255, 0.72);
-  --bg-card-hover: rgba(255, 255, 255, 0.92);
+  --bg-card: rgba(255, 255, 255, 0.82);
+  --bg-card-hover: rgba(255, 255, 255, 0.94);
   --ink-alabaster: #151311;
   --ink-muted: #585149;
   --ink-dim: #8b8278;
