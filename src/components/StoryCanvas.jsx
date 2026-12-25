@@ -60,7 +60,8 @@ function TechCircuitGrid({ scrollProgress }) {
 function DistributedTechCluster({ scrollProgress, interactive }) {
   const groupRef = useRef();
   const coreMatRef = useRef();
-  const { pointer } = useThree();
+  const { pointer, size } = useThree();
+  const isMobile = size.width < 768;
 
   const copperColor = useMemo(() => new THREE.Color('#c45d28'), []);
   const tealColor = useMemo(() => new THREE.Color('#0e7490'), []);
@@ -95,13 +96,15 @@ function DistributedTechCluster({ scrollProgress, interactive }) {
     const p = scrollProgress.current;
 
     if (groupRef.current) {
-      const targetX = p < 0.18 ? 2.35 : p < 0.45 ? -2.2 : p < 0.72 ? 2.25 : 0;
-      const targetY = Math.sin(p * Math.PI * 2) * 0.22 + 0.12;
-      const targetZ = p > 0.82 ? 0.35 : 0;
+      const targetX = isMobile ? 0 : p < 0.18 ? 2.35 : p < 0.45 ? -2.2 : p < 0.72 ? 2.25 : 0;
+      const targetY = isMobile ? 0.55 : Math.sin(p * Math.PI * 2) * 0.22 + 0.12;
+      const targetZ = isMobile ? -1.4 : p > 0.82 ? 0.35 : 0;
+      const targetScale = isMobile ? 0.62 : 1;
 
       groupRef.current.position.x = THREE.MathUtils.lerp(groupRef.current.position.x, targetX, delta * 2.2);
       groupRef.current.position.y = THREE.MathUtils.lerp(groupRef.current.position.y, targetY, delta * 2.2);
       groupRef.current.position.z = THREE.MathUtils.lerp(groupRef.current.position.z, targetZ, delta * 2.2);
+      groupRef.current.scale.setScalar(THREE.MathUtils.lerp(groupRef.current.scale.x, targetScale, delta * 2.5));
 
       if (!interactive) {
         groupRef.current.rotation.y += delta * (0.24 + p * 0.28);

@@ -129,7 +129,7 @@ export default function App() {
           </motion.div>
 
           {/* Clean space for the 3D Distributed Tech Cluster */}
-          <div style={{ minHeight: '320px' }} />
+          <div className="hero-stage-spacer" />
         </section>
 
         {/* JOURNEY & EXPERIENCE */}
@@ -401,12 +401,11 @@ export default function App() {
         {/* CONTACT */}
         <section id="contact" className="chapter-section" style={{ minHeight: '80vh' }}>
           <motion.div
-            className="glass-card"
+            className="glass-card contact-card"
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6 }}
-            style={{ padding: '3rem 2.5rem' }}
           >
             <div className="chapter-eyebrow">Get In Touch</div>
             <h2 className="chapter-heading" style={{ maxWidth: '720px' }}>
@@ -442,25 +441,14 @@ export default function App() {
               </a>
             </div>
 
-            <div
-              className="font-mono-tech"
-              style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                gap: '1.75rem',
-                paddingTop: '1.5rem',
-                borderTop: '1px solid var(--border-subtle)',
-                fontSize: '0.78rem',
-                color: 'var(--ink-muted)',
-              }}
-            >
+            <div className="font-mono-tech contact-footer">
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
                 <MapPin size={14} color="var(--accent-copper)" /> {PROFILE.location}
               </span>
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem' }}>
                 <Phone size={14} color="var(--accent-copper)" /> {PROFILE.phone}
               </span>
-              <span style={{ marginLeft: 'auto', color: 'var(--ink-dim)' }}>
+              <span className="contact-copyright">
                 © {new Date().getFullYear()} {PROFILE.name}
               </span>
             </div>
