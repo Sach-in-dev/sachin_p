@@ -117,7 +117,7 @@ export default function App() {
             <div className="chapter-eyebrow">Mumbai, India • Full-Stack &amp; AI Developer</div>
             <h1 className="hero-title" style={{ fontSize: 'clamp(2.5rem, 4.8vw, 4.2rem)', lineHeight: 1.04 }}>
               Hi, I&apos;m{' '}
-              <span className="font-serif-italic" style={{ color: 'var(--accent-copper)', fontWeight: 400 }}>
+              <span className="font-serif-italic" style={{ color: 'var(--accent-copper)' }}>
                 Sachin Yadav
               </span>
               .<br />

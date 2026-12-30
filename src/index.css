@@ -13,10 +13,10 @@
   --border-subtle: rgba(21, 19, 17, 0.1);
   --border-copper: rgba(196, 93, 40, 0.38);
 
-  --font-display: 'Syne', sans-serif;
-  --font-serif: 'Instrument Serif', serif;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 *,
@@ -76,8 +76,6 @@ body {
 }
 .font-serif-italic {
   font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
 }
 .font-mono-tech {
   font-family: var(--font-mono);
