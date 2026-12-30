@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion';
+import React, { useEffect, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -13,11 +13,10 @@ import {
   Sparkles,
   ShieldCheck,
 } from 'lucide-react';
-import StoryCanvas from './components/StoryCanvas';
 import Navbar from './components/Navbar';
 import ChapterRail from './components/ChapterRail';
 import ProjectModal from './components/ProjectModal';
-import Portrait3DCard from './components/Portrait3DCard';
+import PortraitCard from './components/PortraitCard';
 import ContactForm from './components/ContactForm';
 import {
   CHAPTERS,
@@ -55,10 +54,6 @@ const MARQUEE_STACK = [
 ];
 
 export default function App() {
-  const scrollProgressRef = useRef(0);
-  const { scrollYProgress } = useScroll();
-  const smoothProgress = useSpring(scrollYProgress, { stiffness: 120, damping: 24, restDelta: 0.001 });
-
   const [activeChapter, setActiveChapter] = useState('hero');
   const [selectedFilter, setSelectedFilter] = useState('All');
   const [activeProject, setActiveProject] = useState(null);
@@ -71,13 +66,6 @@ export default function App() {
     }, 2600);
     return () => clearInterval(timer);
   }, []);
-
-  useEffect(() => {
-    const unsubscribe = scrollYProgress.on('change', (latest) => {
-      scrollProgressRef.current = latest;
-    });
-    return () => unsubscribe();
-  }, [scrollYProgress]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -115,10 +103,6 @@ export default function App() {
 
   return (
     <>
-      <motion.div className="scroll-progress-bar" style={{ scaleX: smoothProgress, width: '100%' }} />
-      <StoryCanvas scrollProgress={scrollProgressRef} interactive={false} />
-      <div className="grain-overlay" />
-
       <Navbar activeChapter={activeChapter} onJump={jumpTo} />
       <ChapterRail activeChapter={activeChapter} onJump={jumpTo} />
 
@@ -174,9 +158,6 @@ export default function App() {
               ))}
             </div>
           </motion.div>
-
-          {/* Clean space for the 3D Distributed Tech Cluster */}
-          <div className="hero-stage-spacer" />
         </section>
 
         {/* MOVING KINETIC TECH MARQUEE */}
@@ -193,11 +174,7 @@ export default function App() {
         {/* JOURNEY & EXPERIENCE */}
         <section id="journey" className="chapter-section">
           <div className="journey-header-grid">
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.6 }}
+            <div
             >
               <div className="chapter-eyebrow">Experience &amp; Education</div>
               <h2 className="chapter-heading">
@@ -211,20 +188,16 @@ export default function App() {
                 Combining computer applications academics with production software delivery since 2023 at Binary Stitch —
                 building AI automation, full-stack platforms, and security-audited enterprise workflows.
               </p>
-            </motion.div>
+            </div>
 
-            <Portrait3DCard />
+            <PortraitCard />
           </div>
 
           <div className="timeline-grid">
             {TIMELINE.map((item, idx) => (
-              <motion.article
+              <article
                 key={item.title + item.period}
                 className="glass-card"
-                initial={{ opacity: 0, y: 22 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.5, delay: idx * 0.08 }}
                 style={{ padding: '1.65rem' }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
@@ -253,18 +226,14 @@ export default function App() {
                     </li>
                   ))}
                 </ul>
-              </motion.article>
+              </article>
             ))}
           </div>
         </section>
 
         {/* SKILLS */}
         <section id="skills" className="chapter-section">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6 }}
+          <div
           >
             <div className="chapter-eyebrow">Technical Skills</div>
             <h2 className="chapter-heading">
@@ -278,17 +247,13 @@ export default function App() {
               End-to-end engineering across React interfaces, Python/PHP/Node backends, OpenAI &amp; Hugging Face
               pipelines, SQL/NoSQL databases, and cloud tooling.
             </p>
-          </motion.div>
+          </div>
 
           <div className="skills-grid">
             {SKILL_CLUSTERS.map((cluster, idx) => (
-              <motion.div
+              <div
                 key={cluster.title}
                 className="glass-card"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.45, delay: idx * 0.06 }}
                 style={{ padding: '1.5rem' }}
               >
                 <div className="font-mono-tech" style={{ fontSize: '0.7rem', color: 'var(--accent-copper)', marginBottom: '0.3rem' }}>
@@ -304,18 +269,14 @@ export default function App() {
                     </span>
                   ))}
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </section>
 
         {/* PROJECTS */}
         <section id="projects" className="chapter-section">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.6 }}
+          <div
           >
             <div className="chapter-eyebrow">Projects</div>
             <h2 className="chapter-heading">
@@ -342,17 +303,13 @@ export default function App() {
                 </button>
               ))}
             </div>
-          </motion.div>
+          </div>
 
           <div className="projects-grid">
             {filteredProjects.map((project, idx) => (
-              <motion.article
+              <article
                 key={project.id}
                 className="glass-card"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.1 }}
-                transition={{ duration: 0.45, delay: idx * 0.05 }}
                 onClick={() => setActiveProject(project)}
                 style={{ padding: '1.65rem', cursor: 'pointer', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}
               >
@@ -407,18 +364,14 @@ export default function App() {
                     </span>
                   </div>
                 </div>
-              </motion.article>
+              </article>
             ))}
           </div>
         </section>
 
         {/* SECURITY & DELIVERY */}
         <section id="security" className="chapter-section">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6 }}
+          <div
           >
             <div className="chapter-eyebrow">Security &amp; Delivery</div>
             <h2 className="chapter-heading">
@@ -431,17 +384,13 @@ export default function App() {
             <p className="chapter-lead">
               From VAPT security assessments to client requirement analysis and API architecture.
             </p>
-          </motion.div>
+          </div>
 
           <div className="discipline-grid">
             {DISCIPLINE_PILLARS.map((pillar, idx) => (
-              <motion.div
+              <div
                 key={pillar.code}
                 className="glass-card"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.45, delay: idx * 0.08 }}
                 style={{ padding: '1.65rem' }}
               >
                 <div
@@ -455,19 +404,15 @@ export default function App() {
                   {pillar.title}
                 </h3>
                 <p style={{ fontSize: '0.91rem', color: 'var(--ink-muted)', lineHeight: 1.65 }}>{pillar.detail}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </section>
 
         {/* CONTACT */}
         <section id="contact" className="chapter-section" style={{ minHeight: '80vh' }}>
-          <motion.div
+          <div
             className="glass-card contact-card"
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6 }}
           >
             <div className="contact-grid">
               <div>
@@ -521,7 +466,7 @@ export default function App() {
                 © {new Date().getFullYear()} {PROFILE.name}
               </span>
             </div>
-          </motion.div>
+          </div>
         </section>
       </main>
 

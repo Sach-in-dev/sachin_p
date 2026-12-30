@@ -64,32 +64,10 @@ body {
   background: var(--accent-copper);
 }
 
-/* Canvas & Layout Layers */
-.canvas-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.canvas-backdrop.interactive {
-  pointer-events: auto;
-}
-
+/* Layout */
 .story-shell {
   position: relative;
   z-index: 1;
-}
-
-/* Subtle Architectural Paper Grain Overlay */
-.grain-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  opacity: 0.03;
-  background-image: radial-gradient(rgba(21, 19, 17, 0.55) 0.5px, transparent 0.5px);
-  background-size: 4px 4px;
 }
 
 /* Editorial Typography Helpers */
@@ -276,17 +254,6 @@ body {
   box-shadow: 0 0 12px rgba(224, 141, 88, 0.7);
 }
 
-/* Scroll Progress Line */
-.scroll-progress-bar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 2px;
-  background: linear-gradient(90deg, var(--accent-copper), var(--accent-cyan));
-  z-index: 50;
-  transform-origin: left;
-}
-
 /* Chapter Sections */
 .chapter-section {
   min-height: 100vh;
@@ -357,9 +324,8 @@ body {
   max-width: 1200px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  align-items: center;
-  gap: 3rem;
+  grid-template-columns: minmax(0, 760px);
+  align-content: center;
 }
 
 .hero-title {
@@ -497,10 +463,6 @@ body {
   box-shadow: 0 30px 90px rgba(21, 19, 17, 0.22);
 }
 
-.hero-stage-spacer {
-  min-height: 320px;
-}
-
 /* Kinetic Moving Tech Marquee */
 .marquee-strip {
   width: 100%;
@@ -565,14 +527,13 @@ body {
   align-items: center;
 }
 
-.portrait-3d-stage {
-  perspective: 1100px;
+.portrait-stage {
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-.portrait-3d-card {
+.portrait-card {
   position: relative;
   width: 100%;
   max-width: 310px;
@@ -585,7 +546,7 @@ body {
   cursor: pointer;
 }
 
-.portrait-3d-inner {
+.portrait-inner {
   position: relative;
   width: 100%;
   height: 100%;
@@ -593,7 +554,7 @@ body {
   overflow: hidden;
 }
 
-.portrait-3d-img {
+.portrait-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -601,14 +562,7 @@ body {
   display: block;
 }
 
-.portrait-3d-glare {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  mix-blend-mode: overlay;
-}
-
-.portrait-3d-badge {
+.portrait-badge {
   position: absolute;
   padding: 0.42rem 0.78rem;
   border-radius: 999px;
@@ -623,13 +577,13 @@ body {
   white-space: nowrap;
 }
 
-.portrait-3d-badge.top-left {
+.portrait-badge.top-left {
   top: 18px;
   left: -14px;
   color: var(--accent-copper);
 }
 
-.portrait-3d-badge.bottom-right {
+.portrait-badge.bottom-right {
   bottom: 18px;
   right: -14px;
   color: var(--accent-cyan);
@@ -781,24 +735,20 @@ body {
 /* Responsive */
 @media (max-width: 980px) {
   .hero-section {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding: 6.5rem 1.5rem 3rem;
-    gap: 1.5rem;
-  }
-  .hero-stage-spacer {
-    display: none;
   }
   .journey-header-grid {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
-  .portrait-3d-card {
+  .portrait-card {
     max-width: 270px;
   }
-  .portrait-3d-badge.top-left {
+  .portrait-badge.top-left {
     left: 6px;
   }
-  .portrait-3d-badge.bottom-right {
+  .portrait-badge.bottom-right {
     right: 6px;
   }
   .timeline-grid,
