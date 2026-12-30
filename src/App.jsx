@@ -21,11 +21,11 @@ import HeroFlow from './components/HeroFlow';
 import StoryTimeline from './components/StoryTimeline';
 import CaseStory from './components/CaseStory';
 import Reveal from './components/Reveal';
+import SkillPipeline from './components/SkillPipeline';
 import ContactForm from './components/ContactForm';
 import {
   CHAPTERS,
   PROFILE,
-  SKILL_CLUSTERS,
   PROJECTS,
   DISCIPLINE_PILLARS,
 } from './data/portfolioData';
@@ -196,7 +196,7 @@ export default function App() {
         <CaseStory />
 
         {/* SKILLS */}
-        <section id="skills" className="chapter-section">
+        <section id="skills" className="chapter-section ink-band">
           <Reveal>
             <div className="chapter-eyebrow">Technical Skills</div>
             <h2 className="chapter-heading">
@@ -212,29 +212,7 @@ export default function App() {
             </p>
           </Reveal>
 
-          <div className="skills-grid">
-            {SKILL_CLUSTERS.map((cluster, idx) => (
-              <div
-                key={cluster.title}
-                className="glass-card"
-                style={{ padding: '1.5rem' }}
-              >
-                <div className="font-mono-tech" style={{ fontSize: '0.7rem', color: 'var(--accent-copper)', marginBottom: '0.3rem' }}>
-                  {cluster.subtitle.toUpperCase()}
-                </div>
-                <h3 className="font-display" style={{ fontSize: '1.2rem', marginBottom: '1rem' }}>
-                  {cluster.title}
-                </h3>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
-                  {cluster.items.map((skill) => (
-                    <span key={skill} className="tag-pill">
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
+          <SkillPipeline />
         </section>
 
         {/* PROJECTS */}
