@@ -23,7 +23,7 @@ export default function Navbar({ activeChapter, onJump }) {
         >
           <span className="brand-badge">{PROFILE.shortName}</span>
           <div>
-            <div className="font-display" style={{ fontSize: '0.95rem', fontWeight: 700, lineHeight: 1.1 }}>
+            <div className="brand-name">
               {PROFILE.name}
             </div>
             <div className="font-mono-tech" style={{ fontSize: '0.62rem', color: 'var(--ink-muted)' }}>

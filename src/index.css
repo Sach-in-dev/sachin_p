@@ -13,8 +13,8 @@
   --border-subtle: rgba(21, 19, 17, 0.1);
   --border-copper: rgba(196, 93, 40, 0.38);
 
-  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-serif: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
@@ -884,4 +884,25 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .flow-packet, .caret, .stream, .marquee-track { animation: none; }
   .flow-packet { display: none; }
+}
+
+/* Headings: Instrument Serif ships in one weight, so never synthesise bold */
+h1, h2, h3, .hero-title, .chapter-heading, .story-heading, .stat-value, .font-display, .brand-badge, .brand-name {
+  font-family: var(--font-display);
+  font-weight: 400 !important;
+}
+.hero-title, .chapter-heading { letter-spacing: -0.01em; }
+.hero-title { font-size: clamp(3rem, 6vw, 5rem) !important; }
+.chapter-heading { font-size: clamp(2.6rem, 5.5vw, 4.4rem); }
+.story-heading { font-size: clamp(2rem, 3.4vw, 2.7rem); line-height: 1.1; }
+h3.font-display { font-size: 1.6rem !important; line-height: 1.15; }
+.modal-panel h3.font-display { font-size: 2.1rem !important; }
+.stat-value { font-size: 2.2rem; }
+.brand-name { font-style: italic; font-size: 1.45rem; line-height: 1; }
+
+@media (max-width: 980px) {
+  .case-sticky .chapter-heading { font-size: 2rem; }
+}
+@media (max-width: 600px) {
+  .stat-value { font-size: 1.6rem; }
 }
