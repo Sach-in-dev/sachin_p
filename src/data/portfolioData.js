@@ -22,7 +22,6 @@ export const PROFILE = {
     'Full Stack Developer pursuing an MCA (BCA, 8.7 CGPA) with hands-on production experience since 2023 at Binary Stitch — building scalable web applications, AI/ML automation pipelines, analytics dashboards, and VAPT-tested enterprise workflows.',
   stats: [
     { value: '2023–Now', label: 'At Binary Stitch' },
-    { value: '9+', label: 'Shipped Projects' },
     { value: '8.7 CGPA', label: 'BCA Distinction' },
   ],
 };
@@ -292,3 +291,5 @@ export const DISCIPLINE_PILLARS = [
       'Designing resilient CodeIgniter 4, FastAPI, Django, and Node.js REST APIs tested rigorously via Postman & Apidog, while coordinating technical teams and skill allocation.',
   },
 ];
+
+PROFILE.stats.splice(1, 0, { value: String(PROJECTS.length), label: 'Projects' });

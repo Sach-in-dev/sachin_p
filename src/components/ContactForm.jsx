@@ -54,7 +54,9 @@ export default function ContactForm() {
           }),
         });
 
-        if (!res.ok) {
+        // FormSubmit can answer 200 and still refuse the message, so read the body too
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || String(data.success) !== 'true') {
           throw new Error('Failed to deliver message');
         }
       }

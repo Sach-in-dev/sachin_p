@@ -1,8 +1,18 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Layers, AlertTriangle, Cpu, CheckCircle2 } from 'lucide-react';
 
 export default function ProjectModal({ project, onClose }) {
+  const closeRef = useRef(null);
+
+  // Move focus into the dialog, then hand it back to the card that opened it
+  useEffect(() => {
+    if (!project) return undefined;
+    const opener = document.activeElement;
+    closeRef.current?.focus();
+    return () => opener?.focus({ preventScroll: true });
+  }, [project]);
+
   useEffect(() => {
     const handleKey = (e) => {
       if (e.key === 'Escape') onClose();
@@ -25,6 +35,16 @@ export default function ProjectModal({ project, onClose }) {
         >
           <motion.div
             className="modal-panel"
+            role="dialog"
+            aria-modal="true"
+            aria-label={project.title}
+            onKeyDown={(e) => {
+              // The close button is the only control, so keep Tab on it
+              if (e.key === 'Tab') {
+                e.preventDefault();
+                closeRef.current?.focus();
+              }
+            }}
             initial={{ opacity: 0, y: 24, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.97 }}
@@ -42,6 +62,7 @@ export default function ProjectModal({ project, onClose }) {
               </div>
 
               <button
+                ref={closeRef}
                 type="button"
                 onClick={onClose}
                 className="btn-ghost"

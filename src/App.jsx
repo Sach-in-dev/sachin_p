@@ -296,12 +296,13 @@ export default function App() {
                         </span>
                       ))}
                     </div>
-                    <span
-                      className="font-mono-tech"
-                      style={{ fontSize: '0.74rem', color: 'var(--accent-copper)', display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}
+                    <button
+                      type="button"
+                      className="case-link font-mono-tech"
+                      aria-label={`Read case study: ${project.title}`}
                     >
                       Read Case Study <ArrowUpRight size={14} />
-                    </span>
+                    </button>
                   </div>
                 </div>
               </article>
