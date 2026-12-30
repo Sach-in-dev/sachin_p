@@ -1,10 +1,11 @@
 export const CHAPTERS = [
-  { id: 'hero', code: '01', label: 'Intro' },
-  { id: 'journey', code: '02', label: 'Journey' },
-  { id: 'skills', code: '03', label: 'Skills' },
-  { id: 'projects', code: '04', label: 'Projects' },
-  { id: 'security', code: '05', label: 'Security' },
-  { id: 'contact', code: '06', label: 'Contact' },
+  { id: 'hero', label: 'Intro' },
+  { id: 'journey', label: 'Story' },
+  { id: 'casefile', label: 'Case file' },
+  { id: 'skills', label: 'Toolkit' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'security', label: 'Security' },
+  { id: 'contact', label: 'Contact' },
 ];
 
 export const PROFILE = {

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -17,11 +17,14 @@ import Navbar from './components/Navbar';
 import ChapterRail from './components/ChapterRail';
 import ProjectModal from './components/ProjectModal';
 import PortraitCard from './components/PortraitCard';
+import HeroFlow from './components/HeroFlow';
+import StoryTimeline from './components/StoryTimeline';
+import CaseStory from './components/CaseStory';
+import Reveal from './components/Reveal';
 import ContactForm from './components/ContactForm';
 import {
   CHAPTERS,
   PROFILE,
-  TIMELINE,
   SKILL_CLUSTERS,
   PROJECTS,
   DISCIPLINE_PILLARS,
@@ -102,7 +105,7 @@ export default function App() {
     selectedFilter === 'All' ? PROJECTS : PROJECTS.filter((p) => p.category === selectedFilter);
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <Navbar activeChapter={activeChapter} onJump={jumpTo} />
       <ChapterRail activeChapter={activeChapter} onJump={jumpTo} />
 
@@ -158,6 +161,8 @@ export default function App() {
               ))}
             </div>
           </motion.div>
+
+          <HeroFlow />
         </section>
 
         {/* MOVING KINETIC TECH MARQUEE */}
@@ -174,67 +179,25 @@ export default function App() {
         {/* JOURNEY & EXPERIENCE */}
         <section id="journey" className="chapter-section">
           <div className="journey-header-grid">
-            <div
-            >
-              <div className="chapter-eyebrow">Experience &amp; Education</div>
-              <h2 className="chapter-heading">
-                My{' '}
-                <span className="font-serif-italic" style={{ color: 'var(--accent-gold)' }}>
-                  engineering
-                </span>{' '}
-                journey.
-              </h2>
+            <Reveal>
+              <h2 className="chapter-heading">The story so far</h2>
               <p className="chapter-lead">
-                Combining computer applications academics with production software delivery since 2023 at Binary Stitch —
-                building AI automation, full-stack platforms, and security-audited enterprise workflows.
+                From a school classroom to production software at Binary Stitch: four chapters on how I learned to
+                build AI automation, full-stack platforms and security-audited workflows.
               </p>
-            </div>
+            </Reveal>
 
             <PortraitCard />
           </div>
 
-          <div className="timeline-grid">
-            {TIMELINE.map((item, idx) => (
-              <article
-                key={item.title + item.period}
-                className="glass-card"
-                style={{ padding: '1.65rem' }}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
-                  <span className="font-mono-tech" style={{ fontSize: '0.74rem', color: 'var(--accent-copper)' }}>
-                    {item.period}
-                  </span>
-                  <span className="tag-pill accent">{item.badge}</span>
-                </div>
-                <h3 className="font-display" style={{ fontSize: '1.28rem', marginBottom: '0.2rem' }}>
-                  {item.title}
-                </h3>
-                <div className="font-mono-tech" style={{ fontSize: '0.78rem', color: 'var(--accent-cyan)', marginBottom: '0.85rem' }}>
-                  {item.org}
-                </div>
-                <p style={{ fontSize: '0.92rem', color: 'var(--ink-muted)', marginBottom: '1rem', lineHeight: 1.6 }}>
-                  {item.narrative}
-                </p>
-                <ul style={{ listStyle: 'none', display: 'grid', gap: '0.45rem' }}>
-                  {item.highlights.map((hl) => (
-                    <li
-                      key={hl}
-                      style={{ fontSize: '0.84rem', color: 'var(--ink-alabaster)', display: 'flex', gap: '0.5rem' }}
-                    >
-                      <span style={{ color: 'var(--accent-copper)' }}>▸</span>
-                      <span>{hl}</span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
+          <StoryTimeline />
         </section>
+
+        <CaseStory />
 
         {/* SKILLS */}
         <section id="skills" className="chapter-section">
-          <div
-          >
+          <Reveal>
             <div className="chapter-eyebrow">Technical Skills</div>
             <h2 className="chapter-heading">
               Tech stack &amp;{' '}
@@ -247,7 +210,7 @@ export default function App() {
               End-to-end engineering across React interfaces, Python/PHP/Node backends, OpenAI &amp; Hugging Face
               pipelines, SQL/NoSQL databases, and cloud tooling.
             </p>
-          </div>
+          </Reveal>
 
           <div className="skills-grid">
             {SKILL_CLUSTERS.map((cluster, idx) => (
@@ -276,8 +239,7 @@ export default function App() {
 
         {/* PROJECTS */}
         <section id="projects" className="chapter-section">
-          <div
-          >
+          <Reveal>
             <div className="chapter-eyebrow">Projects</div>
             <h2 className="chapter-heading">
               Featured{' '}
@@ -303,7 +265,7 @@ export default function App() {
                 </button>
               ))}
             </div>
-          </div>
+          </Reveal>
 
           <div className="projects-grid">
             {filteredProjects.map((project, idx) => (
@@ -371,8 +333,7 @@ export default function App() {
 
         {/* SECURITY & DELIVERY */}
         <section id="security" className="chapter-section">
-          <div
-          >
+          <Reveal>
             <div className="chapter-eyebrow">Security &amp; Delivery</div>
             <h2 className="chapter-heading">
               Security,{' '}
@@ -384,7 +345,7 @@ export default function App() {
             <p className="chapter-lead">
               From VAPT security assessments to client requirement analysis and API architecture.
             </p>
-          </div>
+          </Reveal>
 
           <div className="discipline-grid">
             {DISCIPLINE_PILLARS.map((pillar, idx) => (
@@ -471,6 +432,6 @@ export default function App() {
       </main>
 
       <ProjectModal project={activeProject} onClose={() => setActiveProject(null)} />
-    </>
+    </MotionConfig>
   );
 }

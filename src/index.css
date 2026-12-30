@@ -34,14 +34,13 @@ html {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
 }
 
 body {
   background-color: var(--bg-obsidian);
   color: var(--ink-alabaster);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 ::selection {
@@ -322,8 +321,9 @@ body {
   max-width: 1200px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 760px);
-  align-content: center;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  align-items: center;
+  gap: 3rem;
 }
 
 .hero-title {
@@ -735,6 +735,7 @@ body {
   .hero-section {
     grid-template-columns: minmax(0, 1fr);
     padding: 6.5rem 1.5rem 3rem;
+    gap: 2.5rem;
   }
   .journey-header-grid {
     grid-template-columns: 1fr;
@@ -805,4 +806,82 @@ body {
     padding: 1.35rem;
     border-radius: 16px;
   }
+}
+
+/* Story motion graphics */
+.hero-flow { width: 100%; max-width: 340px; justify-self: center; overflow: visible; }
+.flow-track { fill: none; stroke: var(--accent-copper); stroke-width: 2; }
+.flow-node { fill: var(--bg-obsidian); stroke: var(--accent-copper); stroke-width: 3; }
+.flow-box { fill: #fff; stroke: var(--border-subtle); }
+.flow-text { font: 600 15px var(--font-sans); fill: var(--ink-alabaster); }
+.flow-packet { fill: var(--accent-cyan); animation: packet 4s ease-in-out infinite; }
+@keyframes packet { from { transform: translateY(30px); } to { transform: translateY(430px); } }
+
+.story-line { position: relative; margin-top: 4rem; }
+.story-spine { position: absolute; left: 7px; top: 0; bottom: 0; width: 2px; background: var(--border-subtle); }
+.story-spine-fill { width: 100%; height: 100%; background: var(--accent-copper); transform-origin: top; }
+.story-beat { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); gap: 3rem; align-items: center; padding: 3.5rem 0 3.5rem 3rem; }
+.story-dot { position: absolute; left: 0; top: calc(50% - 8px); width: 16px; height: 16px; border-radius: 50%; background: var(--bg-obsidian); border: 3px solid var(--accent-copper); }
+.story-period { color: var(--accent-copper); font-weight: 600; font-size: 0.9rem; }
+.story-heading { font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.2; letter-spacing: -0.02em; margin: 0.3rem 0; }
+.story-role { color: var(--accent-cyan); font-weight: 500; margin-bottom: 0.8rem; }
+.story-text { color: var(--ink-muted); max-width: 60ch; }
+.story-points { margin: 1rem 0 0 1.1rem; font-size: 0.92rem; }
+.story-art { display: flex; justify-content: center; }
+
+.scene, .case-stage { width: 100%; height: auto; font-family: var(--font-sans); }
+.scene { max-width: 380px; }
+.ink, .accent, .teal, .green { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.ink { stroke: rgba(21, 19, 17, 0.28); }
+.accent { stroke: var(--accent-copper); }
+.teal { stroke: var(--accent-cyan); }
+.green { stroke: var(--accent-emerald); }
+.caret { fill: var(--ink-alabaster); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.ring-bg { fill: none; stroke: var(--border-subtle); stroke-width: 14; }
+.ring-fill { fill: none; stroke: var(--accent-copper); stroke-width: 14; stroke-linecap: round; }
+.scene-big { font-size: 40px; font-weight: 800; fill: var(--ink-alabaster); }
+.scene-small { font-size: 13px; font-weight: 600; fill: var(--ink-muted); }
+.layer-0 { fill: #e7e0d3; } .layer-1 { fill: var(--accent-cyan); } .layer-2 { fill: var(--accent-copper); } .layer-3 { fill: var(--accent-emerald); }
+.layer-text { font-size: 14px; font-weight: 600; fill: #fff; }
+.layer-0 + .layer-text { fill: var(--ink-alabaster); }
+.stream { fill: none; stroke: var(--accent-cyan); stroke-width: 3; stroke-dasharray: 8 14; animation: stream 0.9s linear infinite; }
+.stream.slow { animation-duration: 3s; stroke: var(--ink-dim); }
+@keyframes stream { to { stroke-dashoffset: -22; } }
+.node { fill: #fff; stroke: var(--accent-cyan); stroke-width: 3; }
+.hub { fill: var(--accent-copper); }
+.hub-text { font-size: 22px; font-weight: 800; fill: #fff; }
+.person { fill: var(--ink-muted); }
+.record { fill: var(--accent-emerald); }
+.captcha { fill: #fff; stroke: #b91c1c; stroke-width: 3; }
+.captcha-text { font-size: 26px; font-weight: 800; letter-spacing: 4px; fill: #b91c1c; text-decoration: line-through; }
+.done { fill: var(--accent-emerald); }
+.tick { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+
+.case-section { height: 360vh; }
+.case-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; max-width: 1200px; margin: 0 auto; padding: 5.5rem 8rem 1.5rem 2.5rem; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 3rem; align-items: center; }
+.case-client { color: var(--ink-muted); margin-bottom: 1.5rem; }
+.case-steps { list-style: none; }
+.case-steps li { border-left: 3px solid var(--border-subtle); padding: 0.55rem 0 0.55rem 1.1rem; }
+.case-steps li.active { border-left-color: var(--accent-copper); }
+.case-steps button { background: none; border: none; cursor: pointer; text-align: left; font: 600 1.05rem var(--font-sans); color: var(--ink-muted); }
+.case-steps li.active button { color: var(--ink-alabaster); }
+.case-steps p { color: var(--ink-muted); font-size: 0.95rem; margin-top: 0.35rem; }
+
+@media (max-width: 980px) {
+  .hero-flow { max-width: 280px; }
+  .story-beat { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding: 2.25rem 0 2.25rem 2.25rem; }
+  .story-dot { top: 2.5rem; }
+  .case-sticky { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 0.75rem; padding: 5.75rem 1.25rem 1rem; align-content: start; }
+  .case-sticky .chapter-heading { font-size: 1.5rem; margin-bottom: 0.4rem; }
+  .case-client { font-size: 0.85rem; margin-bottom: 0.6rem; }
+  .case-steps li { padding-top: 0.2rem; padding-bottom: 0.2rem; }
+  .case-steps button { font-size: 0.92rem; }
+  .case-steps p { font-size: 0.84rem; line-height: 1.45; }
+  .case-stage { height: 100%; min-height: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-packet, .caret, .stream, .marquee-track { animation: none; }
+  .flow-packet { display: none; }
 }
