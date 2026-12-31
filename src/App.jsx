@@ -90,6 +90,11 @@ export default function App() {
     return () => observer.disconnect();
   }, []);
 
+  // The page colour follows the section being read (see index.css)
+  useEffect(() => {
+    document.documentElement.dataset.chapter = activeChapter;
+  }, [activeChapter]);
+
   const jumpTo = (id) => {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth' });

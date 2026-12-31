@@ -93,7 +93,7 @@ body {
   padding: 1.15rem 2.5rem;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  background: linear-gradient(180deg, rgba(247, 244, 238, 0.9) 0%, rgba(247, 244, 238, 0.55) 100%);
+  background: color-mix(in srgb, var(--bg-obsidian) 82%, transparent);
   border-bottom: 1px solid rgba(21, 19, 17, 0.08);
 }
 
@@ -929,3 +929,15 @@ h3.font-display { font-size: 1.6rem !important; line-height: 1.15; }
 .case-link { display: inline-flex; align-items: center; gap: 0.25rem; background: none; border: none; padding: 0.2rem 0; cursor: pointer; font-size: 0.74rem; color: var(--accent-copper); }
 :focus-visible { outline: 2px solid var(--accent-copper); outline-offset: 3px; }
 .glass-card:focus-within { border-color: var(--border-copper); }
+
+/* Each section has its own page colour */
+html[data-chapter='journey'] { --bg-obsidian: #fbe9dc; }
+html[data-chapter='casefile'] { --bg-obsidian: #e0f0e8; }
+html[data-chapter='skills'] { --bg-obsidian: #e6e7f6; }
+html[data-chapter='projects'] { --bg-obsidian: #dfedf7; }
+html[data-chapter='security'] { --bg-obsidian: #eae4f5; }
+html[data-chapter='contact'] { --bg-obsidian: #f9e3e4; }
+html, body, .top-nav { transition: background-color 0.7s ease; }
+@media (prefers-reduced-motion: reduce) {
+  html, body, .top-nav { transition: none; }
+}
